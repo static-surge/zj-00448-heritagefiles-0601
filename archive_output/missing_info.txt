@@ -1,0 +1,82 @@
+缺失信息清单
+==================================================
+文件: IMG_20240610_084533.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_084533.jpg
+
+文件: prayer_flag_record_2024.txt
+  缺失: 村落
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/prayer_flag_record_2024.txt
+
+文件: IMG_20240610_083012_copy.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012_copy.jpg
+
+文件: photo_2025_06_15_nuo.png
+  缺失: 村落
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/photo_2025_06_15_nuo.png
+
+文件: nodate_boat003.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/nodate_boat003.jpg
+
+文件: interview_chen_contact.txt
+  缺失: 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_chen_contact.txt
+
+文件: IMG_20240610_083012_dup.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012_dup.jpg
+
+文件: IMG_20240610_083012.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012.jpg
+
+文件: interview_li_20230528.mp3
+  缺失: 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_li_20230528.mp3
+
+文件: MOV_0032.mov
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/MOV_0032.mov
+
+文件: longzhou_food_menu.txt
+  缺失: 村落
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/longzhou_food_menu.txt
+
+文件: random_abc123xyz.mp4
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/random_abc123xyz.mp4
+
+文件: wu_oral_history_20240610.m4a
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/wu_oral_history_20240610.m4a
+
+文件: DSC00123.JPG
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/DSC00123.JPG
+
+文件: interview_zhou_phone138.txt
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_zhou_phone138.txt
+
+文件: 20250615_tea_opera.wav
+  缺失: 村落
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/20250615_tea_opera.wav
+
+文件: DSC00124.JPG
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/DSC00124.JPG
+
+文件: 2023-05-28 14.23.11.jpg
+  缺失: 村落, 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/2023-05-28 14.23.11.jpg
+
+文件: audio_interview_wang_20240610.m4a
+  缺失: 活动环节
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/audio_interview_wang_20240610.m4a
+
+文件: video_race_2024.mp4
+  缺失: 村落
+  路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/video_race_2024.mp4
+
