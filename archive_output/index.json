@@ -1,6 +1,6 @@
 [
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/licun_prayerflag_2024.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/licun_prayerflag_2024.jpg",
     "original_name": "licun_prayerflag_2024.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -12,14 +12,21 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/李村/祈福旗/image",
-    "new_name": "2024_李村_祈福旗_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/李村/祈福旗/image/2024_李村_祈福旗_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/李村/祈福旗/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/李村/祈福旗/image/2024_李村_祈福旗_081334268.jpg",
+    "new_name": "2024_李村_祈福旗_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_084533.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_084533.jpg",
     "original_name": "IMG_20240610_084533.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -31,14 +38,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/image",
-    "new_name": "2024_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/image/2024_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/image/2024_081334268.jpg",
+    "new_name": "2024_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/prayer_flag_record_2024.txt",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/prayer_flag_record_2024.txt",
     "original_name": "prayer_flag_record_2024.txt",
     "file_type": "text",
     "extension": ".txt",
@@ -50,14 +67,23 @@
     "boat_number": null,
     "person": "王婆婆",
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/祈福旗/王婆婆/text",
-    "new_name": "2024_祈福旗_王婆婆_231215412.txt",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_231215412.txt"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/祈福旗/王婆婆/text",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_081334268.txt",
+    "new_name": "2024_祈福旗_王婆婆_081334268.txt"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012_copy.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg",
     "original_name": "IMG_20240610_083012_copy.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -69,14 +95,28 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": true,
-    "duplicate_of": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012.jpg",
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/duplicates",
-    "new_name": "2024_IMG_20240610_083012_copy_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/duplicates/2024_IMG_20240610_083012_copy_231215412.jpg"
+    "duplicate_of": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
+    "source_clues": [
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg"
+    ],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/duplicates",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/duplicates/2024_IMG_20240610_083012_copy_081334268.jpg",
+    "new_name": "2024_IMG_20240610_083012_copy_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/photo_2025_06_15_nuo.png",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/photo_2025_06_15_nuo.png",
     "original_name": "photo_2025_06_15_nuo.png",
     "file_type": "image",
     "extension": ".png",
@@ -88,14 +128,23 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/未知村落/傩舞/image",
-    "new_name": "2025_傩舞_231215412.png",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/未知村落/傩舞/image/2025_傩舞_231215412.png"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/未知村落/傩舞/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/未知村落/傩舞/image/2025_傩舞_081334268.png",
+    "new_name": "2025_傩舞_081334268.png"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/nodate_boat003.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/nodate_boat003.jpg",
     "original_name": "nodate_boat003.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -107,14 +156,24 @@
     "boat_number": "003",
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/龙舟003/image",
-    "new_name": "2026_龙舟003_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/龙舟003/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_081334268.jpg",
+    "new_name": "2026_龙舟003_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_chen_contact.txt",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_chen_contact.txt",
     "original_name": "interview_chen_contact.txt",
     "file_type": "text",
     "extension": ".txt",
@@ -126,14 +185,23 @@
     "boat_number": null,
     "person": "陈大爷",
     "is_private": true,
+    "privacy_confirmed": true,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/陈村/未分类活动/陈大爷/text",
-    "new_name": "2026_陈村_陈大爷[私密]_231215412.txt",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_231215412.txt"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/陈村/未分类活动/陈大爷/text",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_081334268.txt",
+    "new_name": "2026_陈村_陈大爷[私密]_081334268.txt"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/liucun_feast_2024.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/liucun_feast_2024.jpg",
     "original_name": "liucun_feast_2024.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -145,14 +213,21 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/李村/龙舟饭/image",
-    "new_name": "2024_李村_龙舟饭_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/李村/龙舟饭/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_081334268.jpg",
+    "new_name": "2024_李村_龙舟饭_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012_dup.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg",
     "original_name": "IMG_20240610_083012_dup.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -164,14 +239,28 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": true,
-    "duplicate_of": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012.jpg",
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/duplicates",
-    "new_name": "2024_IMG_20240610_083012_dup_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/duplicates/2024_IMG_20240610_083012_dup_231215412.jpg"
+    "duplicate_of": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
+    "source_clues": [
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg"
+    ],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/duplicates",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/duplicates/2024_IMG_20240610_083012_dup_081334268.jpg",
+    "new_name": "2024_IMG_20240610_083012_dup_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/IMG_20240610_083012.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
     "original_name": "IMG_20240610_083012.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -183,14 +272,28 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/image",
-    "new_name": "2024_231215412_1.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/image/2024_231215412_1.jpg"
+    "source_clues": [
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg",
+      "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg"
+    ],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/image/2024_081334268_1.jpg",
+    "new_name": "2024_081334268_1.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_li_20230528.mp3",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_li_20230528.mp3",
     "original_name": "interview_li_20230528.mp3",
     "file_type": "audio",
     "extension": ".mp3",
@@ -202,14 +305,23 @@
     "boat_number": null,
     "person": null,
     "is_private": true,
+    "privacy_confirmed": true,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/李村/未分类活动/audio",
-    "new_name": "2023_李村[私密]_231215412.mp3",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/李村/未分类活动/audio/2023_李村[私密]_231215412.mp3"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/李村/未分类活动/audio",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/李村/未分类活动/audio/2023_李村[私密]_081334268.mp3",
+    "new_name": "2023_李村[私密]_081334268.mp3"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/wangfu_nuo_2025.png",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/wangfu_nuo_2025.png",
     "original_name": "wangfu_nuo_2025.png",
     "file_type": "image",
     "extension": ".png",
@@ -221,14 +333,21 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/王村/傩舞/image",
-    "new_name": "2025_王村_傩舞_231215412.png",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/王村/傩舞/image/2025_王村_傩舞_231215412.png"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/王村/傩舞/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/王村/傩舞/image/2025_王村_傩舞_081334268.png",
+    "new_name": "2025_王村_傩舞_081334268.png"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/MOV_0032.mov",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/MOV_0032.mov",
     "original_name": "MOV_0032.mov",
     "file_type": "video",
     "extension": ".mov",
@@ -240,14 +359,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/video",
-    "new_name": "2026_231215412.mov",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/video/2026_231215412.mov"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/video",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/video/2026_081334268.mov",
+    "new_name": "2026_081334268.mov"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/zhaocun_teaopera_2023.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/zhaocun_teaopera_2023.jpg",
     "original_name": "zhaocun_teaopera_2023.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -259,14 +388,21 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/赵村/采茶戏/image",
-    "new_name": "2023_赵村_采茶戏_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/赵村/采茶戏/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_081334268.jpg",
+    "new_name": "2023_赵村_采茶戏_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/zhangcun_boat007_race.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/zhangcun_boat007_race.jpg",
     "original_name": "zhangcun_boat007_race.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -278,14 +414,21 @@
     "boat_number": "007",
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/张村/竞渡/龙舟007/image",
-    "new_name": "2026_张村_竞渡_龙舟007_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/张村/竞渡/龙舟007/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_081334268.jpg",
+    "new_name": "2026_张村_竞渡_龙舟007_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/longzhou_food_menu.txt",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/longzhou_food_menu.txt",
     "original_name": "longzhou_food_menu.txt",
     "file_type": "text",
     "extension": ".txt",
@@ -297,14 +440,23 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/龙舟饭/text",
-    "new_name": "2026_龙舟饭_231215412.txt",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_231215412.txt"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/龙舟饭/text",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_081334268.txt",
+    "new_name": "2026_龙舟饭_081334268.txt"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/random_abc123xyz.mp4",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/random_abc123xyz.mp4",
     "original_name": "random_abc123xyz.mp4",
     "file_type": "video",
     "extension": ".mp4",
@@ -316,14 +468,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/video",
-    "new_name": "2026_231215412.mp4",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/video/2026_231215412.mp4"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/video",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/video/2026_081334268.mp4",
+    "new_name": "2026_081334268.mp4"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/wu_oral_history_20240610.m4a",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/wu_oral_history_20240610.m4a",
     "original_name": "wu_oral_history_20240610.m4a",
     "file_type": "audio",
     "extension": ".m4a",
@@ -335,14 +497,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/audio",
-    "new_name": "2024_231215412.m4a",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/未分类活动/audio/2024_231215412.m4a"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/audio",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/未分类活动/audio/2024_081334268.m4a",
+    "new_name": "2024_081334268.m4a"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/DSC00123.JPG",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/DSC00123.JPG",
     "original_name": "DSC00123.JPG",
     "file_type": "image",
     "extension": ".jpg",
@@ -354,14 +526,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/image",
-    "new_name": "2026_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/image/2026_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/image/2026_081334268.jpg",
+    "new_name": "2026_081334268.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/interview_zhou_phone138.txt",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_zhou_phone138.txt",
     "original_name": "interview_zhou_phone138.txt",
     "file_type": "text",
     "extension": ".txt",
@@ -373,14 +555,24 @@
     "boat_number": null,
     "person": "周爷爷",
     "is_private": true,
+    "privacy_confirmed": true,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/周爷爷/text",
-    "new_name": "2026_周爷爷[私密]_231215412.txt",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_231215412.txt"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/周爷爷/text",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_081334268.txt",
+    "new_name": "2026_周爷爷[私密]_081334268.txt"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/20250615_tea_opera.wav",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/20250615_tea_opera.wav",
     "original_name": "20250615_tea_opera.wav",
     "file_type": "audio",
     "extension": ".wav",
@@ -392,14 +584,23 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/未知村落/采茶戏/audio",
-    "new_name": "2025_采茶戏_231215412.wav",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2025/未知村落/采茶戏/audio/2025_采茶戏_231215412.wav"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/未知村落/采茶戏/audio",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2025/未知村落/采茶戏/audio/2025_采茶戏_081334269.wav",
+    "new_name": "2025_采茶戏_081334269.wav"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/DSC00124.JPG",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/DSC00124.JPG",
     "original_name": "DSC00124.JPG",
     "file_type": "image",
     "extension": ".jpg",
@@ -411,14 +612,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/image",
-    "new_name": "2026_231215412_1.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2026/未知村落/未分类活动/image/2026_231215412_1.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2026/未知村落/未分类活动/image/2026_081334269.jpg",
+    "new_name": "2026_081334269.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/2023-05-28 14.23.11.jpg",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/2023-05-28 14.23.11.jpg",
     "original_name": "2023-05-28 14.23.11.jpg",
     "file_type": "image",
     "extension": ".jpg",
@@ -430,14 +641,24 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/未知村落/未分类活动/image",
-    "new_name": "2023_231215412.jpg",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2023/未知村落/未分类活动/image/2023_231215412.jpg"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落",
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/未知村落/未分类活动/image",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2023/未知村落/未分类活动/image/2023_081334269.jpg",
+    "new_name": "2023_081334269.jpg"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/audio_interview_wang_20240610.m4a",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/audio_interview_wang_20240610.m4a",
     "original_name": "audio_interview_wang_20240610.m4a",
     "file_type": "audio",
     "extension": ".m4a",
@@ -449,14 +670,23 @@
     "boat_number": null,
     "person": null,
     "is_private": true,
+    "privacy_confirmed": true,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/王村/未分类活动/audio",
-    "new_name": "2024_王村[私密]_231215412.m4a",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/王村/未分类活动/audio/2024_王村[私密]_231215412.m4a"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "活动环节"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/王村/未分类活动/audio",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/王村/未分类活动/audio/2024_王村[私密]_081334269.m4a",
+    "new_name": "2024_王村[私密]_081334269.m4a"
   },
   {
-    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/raw_samples/video_race_2024.mp4",
+    "original_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/video_race_2024.mp4",
     "original_name": "video_race_2024.mp4",
     "file_type": "video",
     "extension": ".mp4",
@@ -468,10 +698,19 @@
     "boat_number": null,
     "person": null,
     "is_private": false,
+    "privacy_confirmed": false,
     "is_duplicate": false,
     "duplicate_of": null,
-    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/竞渡/video",
-    "new_name": "2024_竞渡_231215412.mp4",
-    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles/archive_output/archive/2024/未知村落/竞渡/video/2024_竞渡_231215412.mp4"
+    "source_clues": [],
+    "review_status": "APPROVED",
+    "needs_supplement_fields": [],
+    "auto_missing_fields": [
+      "村落"
+    ],
+    "supplement_history": [],
+    "review_notes": "",
+    "target_dir": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/竞渡/video",
+    "target_path": "/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/archive_output/archive/2024/未知村落/竞渡/video/2024_竞渡_081334269.mp4",
+    "new_name": "2024_竞渡_081334269.mp4"
   }
 ]

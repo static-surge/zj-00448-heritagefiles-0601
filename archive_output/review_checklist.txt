@@ -1,0 +1,233 @@
+龙舟资料归档 - 审核清单
+======================================================================
+生成时间: 2026-06-22 08:13:34
+审核员: 资料员
+文件总数: 25
+
+状态统计:
+  待审核: 0 个
+  待补录: 0 个
+  已补录: 0 个
+  私密待确认: 0 个
+  审核通过: 25 个
+  审核不通过: 0 个
+  补录操作总数: 0 条
+
+======================================================================
+详细清单:
+----------------------------------------------------------------------
+
+[1] licun_prayerflag_2024.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/licun_prayerflag_2024.jpg
+    文件类型: image  大小: 29 bytes
+    信息: 年份:2024 | 村落:李村 | 活动环节:祈福旗 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[2] IMG_20240610_084533.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_084533.jpg
+    文件类型: image  大小: 33 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[3] prayer_flag_record_2024.txt
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/prayer_flag_record_2024.txt
+    文件类型: text  大小: 73 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:祈福旗 | 人物:王婆婆 | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[4] IMG_20240610_083012_copy.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
+    文件类型: image  大小: 31 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 是
+    来源线索 (3个):
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
+    审核状态: 审核通过
+
+[5] photo_2025_06_15_nuo.png
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/photo_2025_06_15_nuo.png
+    文件类型: image  大小: 31 bytes
+    信息: 年份:2025 | 村落:(空) | 活动环节:傩舞 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[6] nodate_boat003.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/nodate_boat003.jpg
+    文件类型: image  大小: 19 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:003
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[7] interview_chen_contact.txt
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_chen_contact.txt
+    文件类型: text  大小: 79 bytes
+    信息: 年份:2026 | 村落:陈村 | 活动环节:(空) | 人物:陈大爷 | 龙舟编号:(空)
+    是否私密: 是 (已确认: 是)
+    是否重复: 否
+    审核状态: 审核通过
+
+[8] liucun_feast_2024.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/liucun_feast_2024.jpg
+    文件类型: image  大小: 20 bytes
+    信息: 年份:2024 | 村落:李村 | 活动环节:龙舟饭 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[9] IMG_20240610_083012_dup.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
+    文件类型: image  大小: 31 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 是
+    来源线索 (3个):
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
+    审核状态: 审核通过
+
+[10] IMG_20240610_083012.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
+    文件类型: image  大小: 31 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    来源线索 (3个):
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
+    审核状态: 审核通过
+
+[11] interview_li_20230528.mp3
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_li_20230528.mp3
+    文件类型: audio  大小: 22 bytes
+    信息: 年份:2023 | 村落:李村 | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 是 (已确认: 是)
+    是否重复: 否
+    审核状态: 审核通过
+
+[12] wangfu_nuo_2025.png
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/wangfu_nuo_2025.png
+    文件类型: image  大小: 17 bytes
+    信息: 年份:2025 | 村落:王村 | 活动环节:傩舞 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[13] MOV_0032.mov
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/MOV_0032.mov
+    文件类型: video  大小: 22 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[14] zhaocun_teaopera_2023.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/zhaocun_teaopera_2023.jpg
+    文件类型: image  大小: 20 bytes
+    信息: 年份:2023 | 村落:赵村 | 活动环节:采茶戏 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[15] zhangcun_boat007_race.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/zhangcun_boat007_race.jpg
+    文件类型: image  大小: 22 bytes
+    信息: 年份:2026 | 村落:张村 | 活动环节:竞渡 | 人物:(空) | 龙舟编号:007
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[16] longzhou_food_menu.txt
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/longzhou_food_menu.txt
+    文件类型: text  大小: 72 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:龙舟饭 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[17] random_abc123xyz.mp4
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/random_abc123xyz.mp4
+    文件类型: video  大小: 19 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[18] wu_oral_history_20240610.m4a
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/wu_oral_history_20240610.m4a
+    文件类型: audio  大小: 22 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[19] DSC00123.JPG
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/DSC00123.JPG
+    文件类型: image  大小: 25 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[20] interview_zhou_phone138.txt
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/interview_zhou_phone138.txt
+    文件类型: text  大小: 68 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:周爷爷 | 龙舟编号:(空)
+    是否私密: 是 (已确认: 是)
+    是否重复: 否
+    审核状态: 审核通过
+
+[21] 20250615_tea_opera.wav
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/20250615_tea_opera.wav
+    文件类型: audio  大小: 22 bytes
+    信息: 年份:2025 | 村落:(空) | 活动环节:采茶戏 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[22] DSC00124.JPG
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/DSC00124.JPG
+    文件类型: image  大小: 25 bytes
+    信息: 年份:2026 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[23] 2023-05-28 14.23.11.jpg
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/2023-05-28 14.23.11.jpg
+    文件类型: image  大小: 24 bytes
+    信息: 年份:2023 | 村落:(空) | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+[24] audio_interview_wang_20240610.m4a
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/audio_interview_wang_20240610.m4a
+    文件类型: audio  大小: 0 bytes
+    信息: 年份:2024 | 村落:王村 | 活动环节:(空) | 人物:(空) | 龙舟编号:(空)
+    是否私密: 是 (已确认: 是)
+    是否重复: 否
+    审核状态: 审核通过
+
+[25] video_race_2024.mp4
+    原路径: /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/video_race_2024.mp4
+    文件类型: video  大小: 19 bytes
+    信息: 年份:2024 | 村落:(空) | 活动环节:竞渡 | 人物:(空) | 龙舟编号:(空)
+    是否私密: 否 (已确认: 否)
+    是否重复: 否
+    审核状态: 审核通过
+
+======================================================================
+审核清单结束
