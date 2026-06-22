@@ -221,6 +221,176 @@ class DragonBoatArchiver:
             'timestamp': self._now_str()
         }
 
+    def _make_source_clue(self, rec):
+        return {
+            'file_id': rec.get('file_id', ''),
+            'original_name': rec.get('original_name', ''),
+            'original_path': rec.get('original_path', ''),
+            'md5': rec.get('md5', ''),
+            'size': rec.get('size', 0)
+        }
+
+    def _recompute_privacy_for_record(self, rec):
+        if rec['file_type'] == 'text':
+            fpath = Path(rec['original_path'])
+            if fpath.exists():
+                has_priv, person_extracted, text = has_privacy_info(fpath)
+                if person_extracted and not rec.get('person'):
+                    rec['person'] = person_extracted
+                if rec.get('person'):
+                    rec['is_private'] = True
+                else:
+                    rec['is_private'] = has_priv
+        else:
+            person_from_name = extract_person(rec['original_name'])
+            if rec.get('person'):
+                rec['is_private'] = True
+            else:
+                title_match = any(t in rec['original_name'] for t in ELDER_TITLES)
+                interview_match = ('interview' in rec['original_name'].lower() or
+                                   '访谈' in rec['original_name'] or
+                                   '口述' in rec['original_name'])
+                rec['is_private'] = title_match or interview_match
+                if person_from_name:
+                    rec['person'] = person_from_name
+                    rec['is_private'] = True
+
+    def _rebuild_plan_for_record(self, rec):
+        old_target_path = rec.get('target_path')
+        old_new_name = rec.get('new_name')
+
+        if old_new_name:
+            self._used_names.discard(old_new_name)
+
+        if rec['is_duplicate']:
+            rec['target_dir'] = str(self.duplicates_dir)
+        else:
+            sub = self.build_target_path(rec)
+            rec['target_dir'] = str(self.archive_root / sub)
+        rec['new_name'] = self.build_new_name(rec)
+        rec['target_path'] = str(Path(rec['target_dir']) / rec['new_name'])
+
+        if old_target_path and old_target_path != rec['target_path']:
+            self.log(f'[路径刷新][{rec.get("file_id", "?")}] '
+                     f'归档路径已更新: '
+                     f'{os.path.relpath(old_target_path, self.output_dir) if old_target_path else "(无)"} '
+                     f'-> {os.path.relpath(rec["target_path"], self.output_dir)}')
+            self._move_archived_file_if_exists(old_target_path, rec['target_path'], rec)
+        return old_target_path != rec['target_path']
+
+    def _move_archived_file_if_exists(self, old_path, new_path, rec):
+        if self.preview:
+            return
+        old_p = Path(old_path) if old_path else None
+        new_p = Path(new_path)
+        try:
+            if old_p and old_p.exists() and old_p.is_file():
+                new_p.parent.mkdir(parents=True, exist_ok=True)
+                if new_p.exists():
+                    existing_md5 = compute_md5(new_p)
+                    old_md5 = compute_md5(old_p)
+                    if existing_md5 and old_md5 and existing_md5 == old_md5:
+                        old_p.unlink()
+                        self.log(f'[文件移动][{rec.get("file_id", "?")}] 目标已存在相同内容，删除旧文件: {old_p.name}')
+                    else:
+                        self.log(f'[文件移动][{rec.get("file_id", "?")}] 目标已存在，跳过移动: {os.path.relpath(new_p, self.output_dir)}')
+                        return
+                else:
+                    shutil.move(str(old_p), str(new_p))
+                    self.log(f'[文件移动][{rec.get("file_id", "?")}] 已移动归档文件: '
+                             f'{os.path.relpath(old_p, self.output_dir)} -> '
+                             f'{os.path.relpath(new_p, self.output_dir)}')
+                    self._cleanup_empty_dirs(old_p.parent)
+        except Exception as e:
+            self.log(f'[文件移动失败][{rec.get("file_id", "?")}] 移动失败: {old_p} -> {new_p}, 错误: {e}')
+
+    def _cleanup_empty_dirs(self, start_dir):
+        current = start_dir
+        archive_root = self.archive_root
+        duplicates_dir = self.duplicates_dir
+        while current and current != self.output_dir:
+            try:
+                if current == archive_root or current == duplicates_dir:
+                    break
+                if current.exists() and current.is_dir() and not any(current.iterdir()):
+                    current.rmdir()
+                    self.log(f'[清理空目录] 已移除: {os.path.relpath(current, self.output_dir)}')
+                    current = current.parent
+                else:
+                    break
+            except Exception:
+                break
+
+    def _sync_duplicate_group(self, updated_rec):
+        md5 = updated_rec.get('md5')
+        if not md5 or md5 not in self.duplicate_map:
+            return
+        group = self.duplicate_map[md5]
+        if len(group) <= 1:
+            return
+        updated_is_primary = not updated_rec.get('is_duplicate', False)
+
+        fields_to_sync = ['year', 'village', 'activity', 'boat_number', 'person']
+
+        for rec in group:
+            if rec.get('file_id') == updated_rec.get('file_id'):
+                continue
+            synced_any = False
+            for f in fields_to_sync:
+                old_val = rec.get(f)
+                new_val = updated_rec.get(f)
+                if new_val and old_val != new_val:
+                    history_entry = self._make_supplement_record(f, old_val or '', new_val or '')
+                    history_entry['synced_from'] = updated_rec.get('file_id', '')
+                    history_entry['note'] = '从同组主文件/关联文件同步'
+                    if 'supplement_history' not in rec:
+                        rec['supplement_history'] = []
+                    rec['supplement_history'].append(history_entry)
+                    rec[f] = new_val if new_val else None
+                    synced_any = True
+            if updated_rec.get('privacy_confirmed'):
+                rec['privacy_confirmed'] = True
+            if rec.get('is_private') != updated_rec.get('is_private'):
+                rec['is_private'] = updated_rec['is_private']
+                synced_any = True
+            if 'needs_supplement_fields' in rec and rec['needs_supplement_fields']:
+                still_missing = []
+                for lbl in rec['needs_supplement_fields']:
+                    still_needed = True
+                    for fkey, flabel in SUPPLEMENTABLE_FIELDS:
+                        if flabel == lbl and rec.get(fkey):
+                            still_needed = False
+                            break
+                    if still_needed:
+                        still_missing.append(lbl)
+                rec['needs_supplement_fields'] = still_missing
+            if synced_any:
+                self._rebuild_plan_for_record(rec)
+                self.log(f'[组内同步][{rec.get("file_id", "?")}] '
+                         f'从 {updated_rec.get("file_id", "?")} '
+                         f'{"(主文件)" if updated_is_primary else "(关联文件)"} 同步补录信息')
+
+    def _refresh_dependent_data(self, rec, changed_fields=None):
+        if changed_fields is None:
+            changed_fields = []
+        if 'person' in changed_fields:
+            self._recompute_privacy_for_record(rec)
+        self._rebuild_plan_for_record(rec)
+        self._sync_duplicate_group(rec)
+
+    def _rebuild_source_clues(self):
+        for md5, records in self.duplicate_map.items():
+            if len(records) <= 1:
+                for r in records:
+                    if not r.get('source_clues'):
+                        r['source_clues'] = [self._make_source_clue(r)]
+                continue
+            clue_list = [self._make_source_clue(r) for r in records]
+            all_file_ids = [r.get('file_id', '') for r in records]
+            for r in records:
+                r['source_clues'] = clue_list
+                r['duplicate_file_ids'] = all_file_ids
+
     def scan_files(self):
         self.log(f'开始扫描目录: {self.source_dir}')
         count = 0
@@ -300,17 +470,12 @@ class DragonBoatArchiver:
             if len(records) > 1:
                 records.sort(key=lambda r: (r['original_name'], r.get('file_id', '')))
                 primary = records[0]
-                all_sources = [r['original_path'] for r in records]
-                all_file_ids = [r.get('file_id', '') for r in records]
-                primary['source_clues'] = all_sources
-                primary['duplicate_file_ids'] = all_file_ids
                 for rec in records[1:]:
                     rec['is_duplicate'] = True
                     rec['duplicate_of'] = primary['original_path']
                     rec['duplicate_of_file_id'] = primary.get('file_id', '')
-                    rec['source_clues'] = all_sources
-                    rec['duplicate_file_ids'] = all_file_ids
                     dup_count += 1
+        self._rebuild_source_clues()
         self.log(f'检测到 {dup_count} 个重复文件，已为每个主文件记录来源线索')
 
     def build_target_path(self, rec):
@@ -388,6 +553,7 @@ class DragonBoatArchiver:
 
     def plan_actions(self):
         self.log('生成归档计划...')
+        self._used_names = set()
         self.missing_records = []
         self.privacy_records = []
         for rec in self.file_records:
@@ -441,7 +607,14 @@ class DragonBoatArchiver:
         if rec.get('source_clues') and len(rec['source_clues']) > 1:
             print(f'      来源线索 ({len(rec["source_clues"])}个):')
             for sc in rec['source_clues']:
-                print(f'        - {sc}')
+                if isinstance(sc, dict):
+                    sc_line = f'[{sc.get("file_id", "?")}] {sc.get("original_name", "")}'
+                    if sc.get('md5'):
+                        sc_line += f' (MD5:{sc["md5"][:8]}...)'
+                    print(f'        - {sc_line}')
+                    print(f'          路径: {sc.get("original_path", "")}')
+                else:
+                    print(f'        - {sc}')
         status_label = REVIEW_STATUS.get(rec['review_status'], rec['review_status'])
         print(f'    审核状态: {status_label}')
         if rec.get('needs_supplement_fields'):
@@ -470,6 +643,7 @@ class DragonBoatArchiver:
         if rec.get('person'):
             print(f'  涉及人物: {rec["person"]}')
         print(f'  请确认是否按私密资料归档？')
+        old_private = rec.get('is_private', False)
         while True:
             choice = self._prompt('  y=确认私密 / n=取消私密标记', 'y').lower()
             if choice == 'y':
@@ -484,11 +658,16 @@ class DragonBoatArchiver:
                 break
             else:
                 print('  请输入 y 或 n')
+        if old_private != rec['is_private']:
+            self._rebuild_plan_for_record(rec)
+            self._sync_duplicate_group(rec)
+            self.log(f'[隐私刷新][{rec.get("file_id", "?")}] 隐私标记{"已添加" if rec["is_private"] else "已移除"}，已更新归档路径')
 
     def _do_supplement(self, rec):
         print('\n  >>> 补录信息 <<<')
         print('  可选字段: 1=年份, 2=村落, 3=活动环节, 4=人物, 5=龙舟编号')
         field_map = {str(i + 1): (f, l) for i, (f, l) in enumerate(SUPPLEMENTABLE_FIELDS)}
+        changed_fields = []
         while True:
             choice = self._prompt('  选择字段编号补录 (回车退出补录)', '').strip()
             if not choice:
@@ -503,12 +682,17 @@ class DragonBoatArchiver:
                 history_entry = self._make_supplement_record(field_key, old_val, new_val)
                 rec['supplement_history'].append(history_entry)
                 rec[field_key] = new_val if new_val else None
+                if field_key not in changed_fields:
+                    changed_fields.append(field_key)
                 if field_label in rec.get('needs_supplement_fields', []):
                     rec['needs_supplement_fields'].remove(field_label)
                 self.log(f'[补录] {rec["original_name"]} - {field_label}: "{old_val or "(空)"}" -> "{new_val or "(空)"}"')
                 print(f'  ✓ 已更新{field_label}')
             else:
                 print(f'  (值未变化)')
+        if changed_fields:
+            self._refresh_dependent_data(rec, changed_fields)
+            self.log(f'[补录完成][{rec.get("file_id", "?")}] 已刷新索引路径、隐私标记，同步到重复组')
 
     def interactive_review(self):
         print('\n' + '=' * 70)
@@ -770,6 +954,8 @@ class DragonBoatArchiver:
         self.log('生成输出文件...')
         if self.preview:
             return
+        self._rebuild_source_clues()
+        self.plan_actions()
         serializable = self._serialize_records(self.file_records)
         with open(self.index_file, 'w', encoding='utf-8') as f:
             json.dump(serializable, f, ensure_ascii=False, indent=2)
@@ -907,7 +1093,14 @@ class DragonBoatArchiver:
                 if r.get('source_clues') and len(r['source_clues']) > 1:
                     f.write(f'    来源线索 ({len(r["source_clues"])}个):\n')
                     for sc in r['source_clues']:
-                        f.write(f'      - {sc}\n')
+                        if isinstance(sc, dict):
+                            sc_line = f'[{sc.get("file_id", "?")}] {sc.get("original_name", "")}'
+                            if sc.get('md5'):
+                                sc_line += f' (MD5:{sc["md5"][:8]}...)'
+                            f.write(f'      - {sc_line}\n')
+                            f.write(f'        路径: {sc.get("original_path", "")}\n')
+                        else:
+                            f.write(f'      - {sc}\n')
                 f.write(f'    审核状态: {REVIEW_STATUS.get(r["review_status"], r["review_status"])}\n')
                 if r.get('target_path'):
                     f.write(f'    归档路径: {os.path.relpath(r["target_path"], self.output_dir)}\n')
@@ -996,7 +1189,14 @@ class DragonBoatArchiver:
                     if r.get('source_clues') and len(r['source_clues']) > 1:
                         f.write(f'    来源线索 ({len(r["source_clues"])}个):\n')
                         for sc in r['source_clues']:
-                            f.write(f'      - {sc}\n')
+                            if isinstance(sc, dict):
+                                sc_line = f'[{sc.get("file_id", "?")}] {sc.get("original_name", "")}'
+                                if sc.get('md5'):
+                                    sc_line += f' (MD5:{sc["md5"][:8]}...)'
+                                f.write(f'      - {sc_line}\n')
+                                f.write(f'        路径: {sc.get("original_path", "")}\n')
+                            else:
+                                f.write(f'      - {sc}\n')
                     if r.get('supplement_history'):
                         f.write(f'    补录记录 ({len(r["supplement_history"])}条):\n')
                         for h in r['supplement_history']:
