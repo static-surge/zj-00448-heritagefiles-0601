@@ -177,12 +177,14 @@ class DragonBoatArchiver:
         self.preview = preview
         self.verbose = verbose
         self.reviewer = reviewer
+        self.batch_id = datetime.now().strftime('%Y%m%d_%H%M%S')
+        self.batch_ts = datetime.now().strftime('%H%M%S%f')[:-3]
         self.archive_root = self.output_dir / 'archive'
         self.duplicates_dir = self.output_dir / 'duplicates'
         self.index_file = self.output_dir / 'index.json'
         self.index_csv = self.output_dir / 'index.csv'
         self.missing_file = self.output_dir / 'missing_info.txt'
-        self.log_file = self.output_dir / f'process_log_{datetime.now().strftime("%Y%m%d_%H%M%S")}.txt'
+        self.log_file = self.output_dir / f'process_log_{self.batch_id}.txt'
         self.privacy_file = self.output_dir / 'privacy_marked.txt'
         self.review_checklist_file = self.output_dir / 'review_checklist.txt'
         self.review_checklist_csv = self.output_dir / 'review_checklist.csv'
@@ -195,6 +197,9 @@ class DragonBoatArchiver:
         self.missing_records = []
         self.privacy_records = []
         self.action_log = []
+        self._plan_initialized = False
+        self._used_names = set()
+        self._file_counter = 0
 
     def log(self, msg):
         ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -226,6 +231,7 @@ class DragonBoatArchiver:
                 if ftype is None:
                     continue
                 count += 1
+                self._file_counter += 1
                 md5 = compute_md5(fpath)
                 year = extract_year(fname, fpath)
                 activity = extract_activity(fname, fpath)
@@ -248,13 +254,19 @@ class DragonBoatArchiver:
                 for field, label in SUPPLEMENTABLE_FIELDS:
                     if field in ('year', 'village', 'activity') and not locals().get(field):
                         missing.append(label)
+                raw_id_src = f'{md5 or "nomd5"}|{str(fpath)}|{self._file_counter}'
+                file_id = hashlib.sha1(raw_id_src.encode('utf-8')).hexdigest()[:12]
+                stat = fpath.stat() if fpath.exists() else None
                 record = {
+                    'file_id': file_id,
                     'original_path': str(fpath),
                     'original_name': fname,
                     'file_type': ftype,
                     'extension': fpath.suffix.lower(),
-                    'size': fpath.stat().st_size if fpath.exists() else 0,
+                    'size': stat.st_size if stat else 0,
+                    'mtime': stat.st_mtime if stat else 0,
                     'md5': md5,
+                    'scan_md5': md5,
                     'year': year,
                     'activity': activity,
                     'village': village,
@@ -273,7 +285,8 @@ class DragonBoatArchiver:
                     'review_notes': '',
                     'target_dir': None,
                     'target_path': None,
-                    'new_name': None
+                    'new_name': None,
+                    '_name_fingerprint': None
                 }
                 if md5:
                     self.duplicate_map[md5].append(record)
@@ -285,14 +298,18 @@ class DragonBoatArchiver:
         dup_count = 0
         for md5, records in self.duplicate_map.items():
             if len(records) > 1:
-                records.sort(key=lambda r: r['original_name'])
+                records.sort(key=lambda r: (r['original_name'], r.get('file_id', '')))
                 primary = records[0]
                 all_sources = [r['original_path'] for r in records]
+                all_file_ids = [r.get('file_id', '') for r in records]
                 primary['source_clues'] = all_sources
+                primary['duplicate_file_ids'] = all_file_ids
                 for rec in records[1:]:
                     rec['is_duplicate'] = True
                     rec['duplicate_of'] = primary['original_path']
+                    rec['duplicate_of_file_id'] = primary.get('file_id', '')
                     rec['source_clues'] = all_sources
+                    rec['duplicate_file_ids'] = all_file_ids
                     dup_count += 1
         self.log(f'检测到 {dup_count} 个重复文件，已为每个主文件记录来源线索')
 
@@ -311,9 +328,27 @@ class DragonBoatArchiver:
         parts.append(ftype)
         return Path(*parts)
 
+    def _compute_name_fingerprint(self, rec):
+        fp_src = '|'.join([
+            str(rec.get('year') or ''),
+            str(rec.get('village') or ''),
+            str(rec.get('activity') or ''),
+            str(rec.get('boat_number') or ''),
+            str(rec.get('person') or ''),
+            str(rec.get('is_private') or False),
+            str(rec.get('is_duplicate') or False),
+            str(rec.get('original_name') or ''),
+            rec.get('file_id', ''),
+        ])
+        return hashlib.md5(fp_src.encode('utf-8')).hexdigest()[:10]
+
     def build_new_name(self, rec, used_names=None):
         if used_names is None:
-            used_names = set()
+            used_names = self._used_names
+        current_fp = self._compute_name_fingerprint(rec)
+        if rec.get('new_name') and rec.get('_name_fingerprint') == current_fp:
+            used_names.add(rec['new_name'])
+            return rec['new_name']
         parts = []
         if rec['year']:
             parts.append(rec['year'])
@@ -334,13 +369,14 @@ class DragonBoatArchiver:
         suffix = rec['extension']
         if rec['is_private']:
             base += '[私密]'
-        ts = datetime.now().strftime('%H%M%S%f')[:-3]
+        ts = self.batch_ts
         candidate = f'{base}_{ts}{suffix}'
         counter = 1
         while candidate in used_names:
             candidate = f'{base}_{ts}_{counter}{suffix}'
             counter += 1
         used_names.add(candidate)
+        rec['_name_fingerprint'] = current_fp
         return candidate
 
     def check_missing(self, rec):
@@ -352,39 +388,48 @@ class DragonBoatArchiver:
 
     def plan_actions(self):
         self.log('生成归档计划...')
-        used_names = set()
+        self.missing_records = []
+        self.privacy_records = []
         for rec in self.file_records:
             if rec['is_duplicate']:
                 rec['target_dir'] = self.duplicates_dir
             else:
                 sub = self.build_target_path(rec)
                 rec['target_dir'] = self.archive_root / sub
-            rec['new_name'] = self.build_new_name(rec, used_names)
+            rec['new_name'] = self.build_new_name(rec)
             rec['target_path'] = str(rec['target_dir'] / rec['new_name'])
             missing = self.check_missing(rec)
             if missing:
                 self.missing_records.append({
+                    'file_id': rec.get('file_id', ''),
                     'file': rec['original_name'],
                     'missing_fields': missing,
-                    'path': rec['original_path']
+                    'path': rec['original_path'],
+                    'target_path': rec['target_path']
                 })
             if rec['is_private']:
                 person = rec.get('person') or '未知人物'
                 self.privacy_records.append({
+                    'file_id': rec.get('file_id', ''),
                     'file': rec['original_name'],
                     'person': person,
                     'target_path': rec['target_path'],
                     'privacy_confirmed': rec.get('privacy_confirmed', False),
                     'note': '包含访谈/个人隐私信息，请勿公开传播'
                 })
+        self._plan_initialized = True
+        self.log(f'归档计划完成: {len(self.file_records)} 个文件, {len(self.missing_records)} 个缺失, {len(self.privacy_records)} 个私密')
 
     def _print_record_detail(self, idx, rec):
         print('\n' + '-' * 70)
         print(f'[{idx + 1}/{len(self.file_records)}] 文件: {rec["original_name"]}')
+        print(f'    文件ID: {rec.get("file_id", "N/A")}')
         print(f'    路径: {rec["original_path"]}')
         print(f'    类型: {rec["file_type"]}  大小: {rec["size"]} bytes')
-        if rec['md5']:
+        if rec.get('md5'):
             print(f'    MD5: {rec["md5"][:16]}...')
+        if rec.get('target_path'):
+            print(f'    目标路径: {os.path.relpath(rec["target_path"], self.output_dir)}')
         print()
         print('    当前信息:')
         for field, label in SUPPLEMENTABLE_FIELDS:
@@ -581,7 +626,7 @@ class DragonBoatArchiver:
             print(f'\n  需要补录: {", ".join(rec["needs_supplement_fields"])}')
             self._do_supplement(rec)
             if not rec.get('needs_supplement_fields') or all(
-                not any(lbl == fl for _, fl in SUPPLEMENTABLE_FIELDS if rec.get(f))
+                not any(lbl == fl and not rec.get(field) for field, fl in SUPPLEMENTABLE_FIELDS)
                 for lbl in rec['needs_supplement_fields']
             ):
                 still_missing = []
@@ -620,13 +665,15 @@ class DragonBoatArchiver:
     def print_preview(self):
         print('\n' + '=' * 80)
         print('  龙舟资料归档 - 预览模式')
+        print(f'  批次ID: {self.batch_id}')
         print('=' * 80)
         for rec in self.file_records:
             status = '[重复]' if rec['is_duplicate'] else '[归档]'
             priv = '[私密]' if rec['is_private'] else ''
             src = rec['original_name']
+            fid = rec.get('file_id', '?')
             dst = os.path.relpath(rec['target_path'], self.output_dir) if rec.get('target_path') else '(未规划)'
-            print(f'{status}{priv} {src}')
+            print(f'{status}{priv} [{fid}] {src}')
             print(f'        -> {dst}')
             missing = self.check_missing(rec)
             if missing:
@@ -641,27 +688,69 @@ class DragonBoatArchiver:
         print(f'  - 缺失信息: {len(self.missing_records)} 个')
         print('=' * 80)
 
+    def _verify_file_integrity(self, rec):
+        src = Path(rec['original_path'])
+        file_id = rec.get('file_id', '?')
+        if not src.exists():
+            self.log(f'[校验失败][{file_id}] 文件不存在，已跳过: {rec["original_path"]}')
+            return False
+        try:
+            cur_stat = src.stat()
+        except Exception as e:
+            self.log(f'[校验失败][{file_id}] 无法读取文件状态: {rec["original_name"]} - {e}')
+            return False
+        if rec.get('size') and cur_stat.st_size != rec['size']:
+            self.log(f'[警告][{file_id}] 文件大小变化 (扫描:{rec["size"]} 当前:{cur_stat.st_size}): {rec["original_name"]}')
+        scan_md5 = rec.get('scan_md5') or rec.get('md5')
+        if scan_md5:
+            cur_md5 = compute_md5(src)
+            if cur_md5 != scan_md5:
+                self.log(f'[校验失败][{file_id}] 文件内容已变化 (MD5 不匹配)，已跳过: {rec["original_name"]}')
+                return False
+            rec['md5'] = cur_md5
+        return True
+
     def execute_actions(self):
         self.log('开始执行归档...')
         approved = [r for r in self.file_records if r['review_status'] == 'APPROVED']
+        self.log(f'待处理文件: {len(approved)} 个已审核通过')
         if not self.preview:
             self.archive_root.mkdir(parents=True, exist_ok=True)
             self.duplicates_dir.mkdir(parents=True, exist_ok=True)
+        ok_count = 0
+        skip_count = 0
         for rec in self.file_records:
+            file_id = rec.get('file_id', '?')
             if rec['review_status'] != 'APPROVED':
-                self.log(f'[跳过] 状态为{REVIEW_STATUS.get(rec["review_status"], rec["review_status"])}: {rec["original_name"]}')
+                self.log(f'[跳过][{file_id}] 状态为{REVIEW_STATUS.get(rec["review_status"], rec["review_status"])}: {rec["original_name"]}')
+                skip_count += 1
+                continue
+            if not self._verify_file_integrity(rec):
+                skip_count += 1
                 continue
             src = Path(rec['original_path'])
             dst = Path(rec['target_path'])
             if not self.preview:
                 dst.parent.mkdir(parents=True, exist_ok=True)
+                if dst.exists():
+                    existing_md5 = compute_md5(dst)
+                    if existing_md5 and existing_md5 == rec.get('md5'):
+                        self.log(f'[跳过][{file_id}] 目标已存在且内容一致: {os.path.relpath(dst, self.output_dir)}')
+                        skip_count += 1
+                        continue
+                    else:
+                        self.log(f'[警告][{file_id}] 目标已存在但内容不同，将覆盖: {os.path.relpath(dst, self.output_dir)}')
                 try:
                     shutil.copy2(src, dst)
-                    self.log(f'已复制: {src.name} -> {os.path.relpath(dst, self.output_dir)}')
+                    self.log(f'[完成][{file_id}] 已复制: {src.name} -> {os.path.relpath(dst, self.output_dir)}')
+                    ok_count += 1
                 except Exception as e:
-                    self.log(f'复制失败: {src.name} - {e}')
+                    self.log(f'[失败][{file_id}] 复制失败: {src.name} - {e}')
+                    skip_count += 1
             else:
-                self.log(f'[预览] 将复制: {src.name} -> {os.path.relpath(dst, self.output_dir)}')
+                self.log(f'[预览][{file_id}] 将复制: {src.name} -> {os.path.relpath(dst, self.output_dir)}')
+                ok_count += 1
+        self.log(f'执行结束: 成功 {ok_count} 个, 跳过/失败 {skip_count} 个')
 
     def _serialize_records(self, records):
         result = []
@@ -697,11 +786,14 @@ class DragonBoatArchiver:
             json.dump(all_supplement_history, f, ensure_ascii=False, indent=2)
 
         with open(self.index_csv, 'w', encoding='utf-8') as f:
-            headers = ['原文件名', '年份', '村落', '活动', '人物', '龙舟编号', '类型', '是否私密', '私密已确认', '是否重复', '审核状态', '归档路径']
+            headers = ['文件ID', '原文件名', '原路径', 'MD5', '年份', '村落', '活动', '人物', '龙舟编号', '类型', '是否私密', '私密已确认', '是否重复', '审核状态', '归档路径']
             f.write(','.join(headers) + '\n')
             for r in self.file_records:
                 row = [
+                    r.get('file_id', ''),
                     r['original_name'],
+                    r['original_path'],
+                    r.get('md5') or '',
                     r.get('year') or '',
                     r.get('village') or '',
                     r.get('activity') or '',
@@ -719,19 +811,24 @@ class DragonBoatArchiver:
         with open(self.missing_file, 'w', encoding='utf-8') as f:
             f.write('缺失信息清单\n')
             f.write('=' * 50 + '\n')
+            f.write(f'批次ID: {self.batch_id}\n\n')
             if self.missing_records:
                 for m in self.missing_records:
+                    f.write(f"文件ID: {m.get('file_id', '')}\n")
                     f.write(f"文件: {m['file']}\n")
                     f.write(f"  缺失: {', '.join(m['missing_fields'])}\n")
-                    f.write(f"  路径: {m['path']}\n\n")
+                    f.write(f"  原路径: {m['path']}\n")
+                    f.write(f"  归档路径: {m.get('target_path', '')}\n\n")
             else:
                 f.write('所有文件信息完整\n')
 
         with open(self.privacy_file, 'w', encoding='utf-8') as f:
             f.write('私密资料标记清单（请勿公开）\n')
             f.write('=' * 50 + '\n')
+            f.write(f'批次ID: {self.batch_id}\n\n')
             if self.privacy_records:
                 for p in self.privacy_records:
+                    f.write(f"文件ID: {p.get('file_id', '')}\n")
                     f.write(f"文件: {p['file']}\n")
                     f.write(f"  人物: {p['person']}\n")
                     f.write(f"  归档位置: {p['target_path']}\n")
@@ -746,10 +843,19 @@ class DragonBoatArchiver:
         with open(self.log_file, 'w', encoding='utf-8') as f:
             f.write('龙舟资料归档处理日志\n')
             f.write('=' * 50 + '\n')
+            f.write(f'批次ID: {self.batch_id}\n')
             f.write(f'开始时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n')
             f.write(f'源目录: {self.source_dir}\n')
             f.write(f'输出目录: {self.output_dir}\n')
-            f.write(f'审核员: {self.reviewer}\n\n')
+            f.write(f'审核员: {self.reviewer}\n')
+            f.write(f'文件总数: {len(self.file_records)}\n\n')
+            f.write('文件清单 (file_id | original_name | md5 | target_path):\n')
+            f.write('-' * 50 + '\n')
+            for r in self.file_records:
+                tp = os.path.relpath(r['target_path'], self.output_dir) if r.get('target_path') else '(未规划)'
+                f.write(f'  {r.get("file_id","")} | {r["original_name"]} | {r.get("md5","")[:16]} | {tp}\n')
+            f.write('\n' + '=' * 50 + '\n')
+            f.write('处理记录:\n\n')
             for entry in self.action_log:
                 f.write(entry + '\n')
             f.write(f'\n结束时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n')
@@ -775,6 +881,7 @@ class DragonBoatArchiver:
             f.write('龙舟资料归档 - 审核清单\n')
             f.write('=' * 70 + '\n')
             f.write(f'生成时间: {self._now_str()}\n')
+            f.write(f'批次ID: {self.batch_id}\n')
             f.write(f'审核员: {self.reviewer}\n')
             f.write(f'文件总数: {len(self.file_records)}\n\n')
             f.write('状态统计:\n')
@@ -786,6 +893,8 @@ class DragonBoatArchiver:
             f.write('-' * 70 + '\n')
             for i, r in enumerate(self.file_records):
                 f.write(f'\n[{i + 1}] {r["original_name"]}\n')
+                f.write(f'    文件ID: {r.get("file_id", "")}\n')
+                f.write(f'    MD5: {r.get("md5", "")}\n')
                 f.write(f'    原路径: {r["original_path"]}\n')
                 f.write(f'    文件类型: {r["file_type"]}  大小: {r["size"]} bytes\n')
                 info_parts = []
@@ -800,6 +909,8 @@ class DragonBoatArchiver:
                     for sc in r['source_clues']:
                         f.write(f'      - {sc}\n')
                 f.write(f'    审核状态: {REVIEW_STATUS.get(r["review_status"], r["review_status"])}\n')
+                if r.get('target_path'):
+                    f.write(f'    归档路径: {os.path.relpath(r["target_path"], self.output_dir)}\n')
                 if r.get('needs_supplement_fields'):
                     f.write(f'    待补录字段: {", ".join(r["needs_supplement_fields"])}\n')
                 if r.get('supplement_history'):
@@ -813,14 +924,16 @@ class DragonBoatArchiver:
 
         with open(self.review_checklist_csv, 'w', encoding='utf-8') as f:
             headers = [
-                '序号', '原文件名', '原路径', '文件类型', '年份', '村落', '活动', '人物',
+                '序号', '文件ID', 'MD5', '原文件名', '原路径', '文件类型', '年份', '村落', '活动', '人物',
                 '龙舟编号', '是否私密', '私密已确认', '是否重复', '来源线索数',
-                '审核状态', '待补录字段', '补录次数', '审核备注'
+                '审核状态', '待补录字段', '补录次数', '归档路径', '审核备注'
             ]
             f.write(','.join(headers) + '\n')
             for i, r in enumerate(self.file_records):
                 row = [
                     str(i + 1),
+                    r.get('file_id', ''),
+                    r.get('md5', ''),
                     r['original_name'],
                     r['original_path'],
                     r['file_type'],
@@ -836,6 +949,7 @@ class DragonBoatArchiver:
                     REVIEW_STATUS.get(r.get('review_status', 'PENDING'), r.get('review_status', '')),
                     '; '.join(r.get('needs_supplement_fields', [])),
                     str(len(r.get('supplement_history', []))),
+                    os.path.relpath(r['target_path'], self.output_dir) if r.get('target_path') else '',
                     r.get('review_notes', '').replace(',', '，')
                 ]
                 f.write(','.join(row) + '\n')
@@ -847,6 +961,7 @@ class DragonBoatArchiver:
             f.write('龙舟资料归档 - 正式归档清单\n')
             f.write('=' * 70 + '\n')
             f.write(f'生成时间: {self._now_str()}\n')
+            f.write(f'批次ID: {self.batch_id}\n')
             f.write(f'审核员: {self.reviewer}\n')
             f.write(f'归档文件数: {len(approved)} / {len(self.file_records)}\n\n')
             f.write('说明: 本清单仅包含审核通过且私密已确认的文件。\n')
@@ -874,7 +989,10 @@ class DragonBoatArchiver:
                     priv_mark = ' [私密]' if r['is_private'] else ''
                     dup_mark = ' [重复]' if r['is_duplicate'] else ''
                     f.write(f'  □ {r["new_name"]}{priv_mark}{dup_mark}\n')
+                    f.write(f'    文件ID: {r.get("file_id", "")}\n')
+                    f.write(f'    MD5: {r.get("md5", "")}\n')
                     f.write(f'    类型: {r["file_type"]} | {tag}\n')
+                    f.write(f'    原文件: {r["original_name"]}\n')
                     if r.get('source_clues') and len(r['source_clues']) > 1:
                         f.write(f'    来源线索 ({len(r["source_clues"])}个):\n')
                         for sc in r['source_clues']:
@@ -891,7 +1009,7 @@ class DragonBoatArchiver:
 
         with open(self.official_archive_csv, 'w', encoding='utf-8') as f:
             headers = [
-                '序号', '归档文件名', '原文件名', '年份', '村落', '活动', '人物',
+                '序号', '文件ID', 'MD5', '归档文件名', '原文件名', '年份', '村落', '活动', '人物',
                 '龙舟编号', '文件类型', '是否私密', '是否重复', '来源线索数',
                 '补录次数', '归档路径'
             ]
@@ -899,6 +1017,8 @@ class DragonBoatArchiver:
             for i, r in enumerate(approved):
                 row = [
                     str(i + 1),
+                    r.get('file_id', ''),
+                    r.get('md5', ''),
                     r.get('new_name', ''),
                     r['original_name'],
                     r.get('year') or '',

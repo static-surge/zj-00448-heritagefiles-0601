@@ -1,26 +1,26 @@
-原文件名,年份,村落,活动,人物,龙舟编号,类型,是否私密,私密已确认,是否重复,审核状态,归档路径
-licun_prayerflag_2024.jpg,2024,李村,祈福旗,,,image,否,否,否,审核通过,archive/2024/李村/祈福旗/image/2024_李村_祈福旗_081334268.jpg
-IMG_20240610_084533.jpg,2024,,,,,image,否,否,否,审核通过,archive/2024/未知村落/未分类活动/image/2024_081334268.jpg
-prayer_flag_record_2024.txt,2024,,祈福旗,王婆婆,,text,否,否,否,审核通过,archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_081334268.txt
-IMG_20240610_083012_copy.jpg,2024,,,,,image,否,否,是,审核通过,duplicates/2024_IMG_20240610_083012_copy_081334268.jpg
-photo_2025_06_15_nuo.png,2025,,傩舞,,,image,否,否,否,审核通过,archive/2025/未知村落/傩舞/image/2025_傩舞_081334268.png
-nodate_boat003.jpg,2026,,,,003,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_081334268.jpg
-interview_chen_contact.txt,2026,陈村,,陈大爷,,text,是,是,否,审核通过,archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_081334268.txt
-liucun_feast_2024.jpg,2024,李村,龙舟饭,,,image,否,否,否,审核通过,archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_081334268.jpg
-IMG_20240610_083012_dup.jpg,2024,,,,,image,否,否,是,审核通过,duplicates/2024_IMG_20240610_083012_dup_081334268.jpg
-IMG_20240610_083012.jpg,2024,,,,,image,否,否,否,审核通过,archive/2024/未知村落/未分类活动/image/2024_081334268_1.jpg
-interview_li_20230528.mp3,2023,李村,,,,audio,是,是,否,审核通过,archive/2023/李村/未分类活动/audio/2023_李村[私密]_081334268.mp3
-wangfu_nuo_2025.png,2025,王村,傩舞,,,image,否,否,否,审核通过,archive/2025/王村/傩舞/image/2025_王村_傩舞_081334268.png
-MOV_0032.mov,2026,,,,,video,否,否,否,审核通过,archive/2026/未知村落/未分类活动/video/2026_081334268.mov
-zhaocun_teaopera_2023.jpg,2023,赵村,采茶戏,,,image,否,否,否,审核通过,archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_081334268.jpg
-zhangcun_boat007_race.jpg,2026,张村,竞渡,,007,image,否,否,否,审核通过,archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_081334268.jpg
-longzhou_food_menu.txt,2026,,龙舟饭,,,text,否,否,否,审核通过,archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_081334268.txt
-random_abc123xyz.mp4,2026,,,,,video,否,否,否,审核通过,archive/2026/未知村落/未分类活动/video/2026_081334268.mp4
-wu_oral_history_20240610.m4a,2024,,,,,audio,否,否,否,审核通过,archive/2024/未知村落/未分类活动/audio/2024_081334268.m4a
-DSC00123.JPG,2026,,,,,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/image/2026_081334268.jpg
-interview_zhou_phone138.txt,2026,,,周爷爷,,text,是,是,否,审核通过,archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_081334268.txt
-20250615_tea_opera.wav,2025,,采茶戏,,,audio,否,否,否,审核通过,archive/2025/未知村落/采茶戏/audio/2025_采茶戏_081334269.wav
-DSC00124.JPG,2026,,,,,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/image/2026_081334269.jpg
-2023-05-28 14.23.11.jpg,2023,,,,,image,否,否,否,审核通过,archive/2023/未知村落/未分类活动/image/2023_081334269.jpg
-audio_interview_wang_20240610.m4a,2024,王村,,,,audio,是,是,否,审核通过,archive/2024/王村/未分类活动/audio/2024_王村[私密]_081334269.m4a
-video_race_2024.mp4,2024,,竞渡,,,video,否,否,否,审核通过,archive/2024/未知村落/竞渡/video/2024_竞渡_081334269.mp4
+文件ID,原文件名,原路径,MD5,年份,村落,活动,人物,龙舟编号,类型,是否私密,私密已确认,是否重复,审核状态,归档路径
+882ff68e73d8,licun_prayerflag_2024.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/licun_prayerflag_2024.jpg,275976f4d858408761db0af327041cba,2024,李村,祈福旗,,,image,否,否,否,审核通过,archive/2024/李村/祈福旗/image/2024_李村_祈福旗_095024296.jpg
+ed24d90e03ab,IMG_20240610_084533.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_084533.jpg,2c7b1fbcf2a2e931c078c658b68d679e,2024,,,,,image,否,否,否,审核通过,archive/2024/未知村落/未分类活动/image/2024_095024296.jpg
+d1293310436d,prayer_flag_record_2024.txt,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/prayer_flag_record_2024.txt,c99b81b48d0d2b569a22ff3aaf041634,2024,,祈福旗,王婆婆,,text,否,否,否,审核通过,archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_095024296.txt
+8a2383c554d6,IMG_20240610_083012_copy.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_copy.jpg,61ac90e83bd251d335b52d4b911d67a7,2024,,,,,image,否,否,是,审核通过,duplicates/2024_IMG_20240610_083012_copy_095024296.jpg
+cfb116f6bb68,photo_2025_06_15_nuo.png,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/photo_2025_06_15_nuo.png,c2617a36a00db8e2321ae18fd1933ac7,2025,,傩舞,,,image,否,否,否,审核通过,archive/2025/未知村落/傩舞/image/2025_傩舞_095024296.png
+1338f5e0877b,nodate_boat003.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/nodate_boat003.jpg,b53e930032a19563cc93019695ffdccd,2026,,,,003,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_095024296.jpg
+7c82a070cdbf,interview_chen_contact.txt,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/interview_chen_contact.txt,f8551926a35efc9fb6e74ef9b087b914,2026,陈村,,陈大爷,,text,是,是,否,审核通过,archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_095024296.txt
+bd1954755f53,liucun_feast_2024.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/liucun_feast_2024.jpg,cb1261bd18d113efda46490eeffc260a,2024,李村,龙舟饭,,,image,否,否,否,审核通过,archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_095024296.jpg
+e82b193b8219,IMG_20240610_083012_dup.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_dup.jpg,61ac90e83bd251d335b52d4b911d67a7,2024,,,,,image,否,否,是,审核通过,duplicates/2024_IMG_20240610_083012_dup_095024296.jpg
+46f15d66f7e8,IMG_20240610_083012.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012.jpg,61ac90e83bd251d335b52d4b911d67a7,2024,,,,,image,否,否,否,审核通过,archive/2024/未知村落/未分类活动/image/2024_095024296_1.jpg
+02b21745d783,interview_li_20230528.mp3,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/interview_li_20230528.mp3,343803ec9c7c306d6b6bdc0fc8a8d3b6,2023,李村,,,,audio,是,是,否,审核通过,archive/2023/李村/未分类活动/audio/2023_李村[私密]_095024296.mp3
+4a412ca68235,wangfu_nuo_2025.png,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/wangfu_nuo_2025.png,f7ef2f14ba49767793847b21ca6edfa3,2025,王村,傩舞,,,image,否,否,否,审核通过,archive/2025/王村/傩舞/image/2025_王村_傩舞_095024296.png
+6247f44b4966,MOV_0032.mov,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/MOV_0032.mov,7554638a264a928d1bc25159c7dc988c,2026,,,,,video,否,否,否,审核通过,archive/2026/未知村落/未分类活动/video/2026_095024296.mov
+f9095571fefc,zhaocun_teaopera_2023.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/zhaocun_teaopera_2023.jpg,691166e8c4925800078629c6baf2b5f7,2023,赵村,采茶戏,,,image,否,否,否,审核通过,archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_095024296.jpg
+c5faa5e58161,zhangcun_boat007_race.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/zhangcun_boat007_race.jpg,5a55a6d06d4cc1a47b93398c142ef226,2026,张村,竞渡,,007,image,否,否,否,审核通过,archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_095024296.jpg
+80c758fa1887,longzhou_food_menu.txt,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/longzhou_food_menu.txt,beea38ec0f8cb311583dc2f4a4b21d05,2026,,龙舟饭,,,text,否,否,否,审核通过,archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_095024296.txt
+7cdb7ea368e1,random_abc123xyz.mp4,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/random_abc123xyz.mp4,84a94f41482a2432eddb0c73b6745797,2026,,,,,video,否,否,否,审核通过,archive/2026/未知村落/未分类活动/video/2026_095024296.mp4
+76f20ea74e20,wu_oral_history_20240610.m4a,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/wu_oral_history_20240610.m4a,c01a145d560938dbd90cc8298138ea23,2024,,,,,audio,否,否,否,审核通过,archive/2024/未知村落/未分类活动/audio/2024_095024296.m4a
+640fb37a0838,DSC00123.JPG,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/DSC00123.JPG,e8d65b8246d33b6ee4d9e4889ad9069b,2026,,,,,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/image/2026_095024296.jpg
+25ad16f0ac9a,interview_zhou_phone138.txt,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/interview_zhou_phone138.txt,6fff4187d39b8cc7294d363a87b9072b,2026,,,周爷爷,,text,是,是,否,审核通过,archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_095024296.txt
+725979d8559e,20250615_tea_opera.wav,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/20250615_tea_opera.wav,5c4693392d252b55df92bc14e9eebccb,2025,,采茶戏,,,audio,否,否,否,审核通过,archive/2025/未知村落/采茶戏/audio/2025_采茶戏_095024296.wav
+878d0f402556,DSC00124.JPG,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/DSC00124.JPG,1da1ae51a74ce461ec8ad49f665b344f,2026,,,,,image,否,否,否,审核通过,archive/2026/未知村落/未分类活动/image/2026_095024296_1.jpg
+1dfb50fd23ff,2023-05-28 14.23.11.jpg,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/2023-05-28 14.23.11.jpg,2d1ea9b94d3b002845ae389903ef82a9,2023,,,,,image,否,否,否,审核通过,archive/2023/未知村落/未分类活动/image/2023_095024296.jpg
+55f69a4c3b0a,audio_interview_wang_20240610.m4a,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/audio_interview_wang_20240610.m4a,d41d8cd98f00b204e9800998ecf8427e,2024,王村,,,,audio,是,是,否,审核通过,archive/2024/王村/未分类活动/audio/2024_王村[私密]_095024296.m4a
+c4edd3cb9205,video_race_2024.mp4,/Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/video_race_2024.mp4,305cb4552282bc6909907158da19fdc5,2024,,竞渡,,,video,否,否,否,审核通过,archive/2024/未知村落/竞渡/video/2024_竞渡_095024296.mp4

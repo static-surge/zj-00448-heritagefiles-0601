@@ -1,6 +1,7 @@
 龙舟资料归档 - 正式归档清单
 ======================================================================
-生成时间: 2026-06-22 08:13:34
+生成时间: 2026-06-22 09:50:24
+批次ID: 20260622_095024
 审核员: 资料员
 归档文件数: 25 / 25
 
@@ -9,147 +10,222 @@
 
 【2023 - 未知村落】
 --------------------------------------------------
-  □ 2023_081334269.jpg
+  □ 2023_095024296.jpg
+    文件ID: 1dfb50fd23ff
+    MD5: 2d1ea9b94d3b002845ae389903ef82a9
     类型: image | 未分类
-    归档路径: archive/2023/未知村落/未分类活动/image/2023_081334269.jpg
+    原文件: 2023-05-28 14.23.11.jpg
+    归档路径: archive/2023/未知村落/未分类活动/image/2023_095024296.jpg
 
 
 【2023 - 李村】
 --------------------------------------------------
-  □ 2023_李村[私密]_081334268.mp3 [私密]
+  □ 2023_李村[私密]_095024296.mp3 [私密]
+    文件ID: 02b21745d783
+    MD5: 343803ec9c7c306d6b6bdc0fc8a8d3b6
     类型: audio | 未分类
-    归档路径: archive/2023/李村/未分类活动/audio/2023_李村[私密]_081334268.mp3
+    原文件: interview_li_20230528.mp3
+    归档路径: archive/2023/李村/未分类活动/audio/2023_李村[私密]_095024296.mp3
 
 
 【2023 - 赵村】
 --------------------------------------------------
-  □ 2023_赵村_采茶戏_081334268.jpg
+  □ 2023_赵村_采茶戏_095024296.jpg
+    文件ID: f9095571fefc
+    MD5: 691166e8c4925800078629c6baf2b5f7
     类型: image | 采茶戏
-    归档路径: archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_081334268.jpg
+    原文件: zhaocun_teaopera_2023.jpg
+    归档路径: archive/2023/赵村/采茶戏/image/2023_赵村_采茶戏_095024296.jpg
 
 
 【2024 - 未知村落】
 --------------------------------------------------
-  □ 2024_081334268.jpg
+  □ 2024_095024296.jpg
+    文件ID: ed24d90e03ab
+    MD5: 2c7b1fbcf2a2e931c078c658b68d679e
     类型: image | 未分类
-    归档路径: archive/2024/未知村落/未分类活动/image/2024_081334268.jpg
+    原文件: IMG_20240610_084533.jpg
+    归档路径: archive/2024/未知村落/未分类活动/image/2024_095024296.jpg
 
-  □ 2024_祈福旗_王婆婆_081334268.txt
+  □ 2024_祈福旗_王婆婆_095024296.txt
+    文件ID: d1293310436d
+    MD5: c99b81b48d0d2b569a22ff3aaf041634
     类型: text | 祈福旗 | 王婆婆
-    归档路径: archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_081334268.txt
+    原文件: prayer_flag_record_2024.txt
+    归档路径: archive/2024/未知村落/祈福旗/王婆婆/text/2024_祈福旗_王婆婆_095024296.txt
 
-  □ 2024_IMG_20240610_083012_copy_081334268.jpg [重复]
+  □ 2024_IMG_20240610_083012_copy_095024296.jpg [重复]
+    文件ID: 8a2383c554d6
+    MD5: 61ac90e83bd251d335b52d4b911d67a7
     类型: image | 未分类
+    原文件: IMG_20240610_083012_copy.jpg
     来源线索 (3个):
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
-    归档路径: duplicates/2024_IMG_20240610_083012_copy_081334268.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_dup.jpg
+    归档路径: duplicates/2024_IMG_20240610_083012_copy_095024296.jpg
 
-  □ 2024_IMG_20240610_083012_dup_081334268.jpg [重复]
+  □ 2024_IMG_20240610_083012_dup_095024296.jpg [重复]
+    文件ID: e82b193b8219
+    MD5: 61ac90e83bd251d335b52d4b911d67a7
     类型: image | 未分类
+    原文件: IMG_20240610_083012_dup.jpg
     来源线索 (3个):
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
-    归档路径: duplicates/2024_IMG_20240610_083012_dup_081334268.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_dup.jpg
+    归档路径: duplicates/2024_IMG_20240610_083012_dup_095024296.jpg
 
-  □ 2024_081334268_1.jpg
+  □ 2024_095024296_1.jpg
+    文件ID: 46f15d66f7e8
+    MD5: 61ac90e83bd251d335b52d4b911d67a7
     类型: image | 未分类
+    原文件: IMG_20240610_083012.jpg
     来源线索 (3个):
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_copy.jpg
-      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-2/raw_samples/IMG_20240610_083012_dup.jpg
-    归档路径: archive/2024/未知村落/未分类活动/image/2024_081334268_1.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_copy.jpg
+      - /Users/ding/Documents/SOLOCODE 3/0621/macmini/zj-00448-heritagefiles-3/raw_samples/IMG_20240610_083012_dup.jpg
+    归档路径: archive/2024/未知村落/未分类活动/image/2024_095024296_1.jpg
 
-  □ 2024_081334268.m4a
+  □ 2024_095024296.m4a
+    文件ID: 76f20ea74e20
+    MD5: c01a145d560938dbd90cc8298138ea23
     类型: audio | 未分类
-    归档路径: archive/2024/未知村落/未分类活动/audio/2024_081334268.m4a
+    原文件: wu_oral_history_20240610.m4a
+    归档路径: archive/2024/未知村落/未分类活动/audio/2024_095024296.m4a
 
-  □ 2024_竞渡_081334269.mp4
+  □ 2024_竞渡_095024296.mp4
+    文件ID: c4edd3cb9205
+    MD5: 305cb4552282bc6909907158da19fdc5
     类型: video | 竞渡
-    归档路径: archive/2024/未知村落/竞渡/video/2024_竞渡_081334269.mp4
+    原文件: video_race_2024.mp4
+    归档路径: archive/2024/未知村落/竞渡/video/2024_竞渡_095024296.mp4
 
 
 【2024 - 李村】
 --------------------------------------------------
-  □ 2024_李村_祈福旗_081334268.jpg
+  □ 2024_李村_祈福旗_095024296.jpg
+    文件ID: 882ff68e73d8
+    MD5: 275976f4d858408761db0af327041cba
     类型: image | 祈福旗
-    归档路径: archive/2024/李村/祈福旗/image/2024_李村_祈福旗_081334268.jpg
+    原文件: licun_prayerflag_2024.jpg
+    归档路径: archive/2024/李村/祈福旗/image/2024_李村_祈福旗_095024296.jpg
 
-  □ 2024_李村_龙舟饭_081334268.jpg
+  □ 2024_李村_龙舟饭_095024296.jpg
+    文件ID: bd1954755f53
+    MD5: cb1261bd18d113efda46490eeffc260a
     类型: image | 龙舟饭
-    归档路径: archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_081334268.jpg
+    原文件: liucun_feast_2024.jpg
+    归档路径: archive/2024/李村/龙舟饭/image/2024_李村_龙舟饭_095024296.jpg
 
 
 【2024 - 王村】
 --------------------------------------------------
-  □ 2024_王村[私密]_081334269.m4a [私密]
+  □ 2024_王村[私密]_095024296.m4a [私密]
+    文件ID: 55f69a4c3b0a
+    MD5: d41d8cd98f00b204e9800998ecf8427e
     类型: audio | 未分类
-    归档路径: archive/2024/王村/未分类活动/audio/2024_王村[私密]_081334269.m4a
+    原文件: audio_interview_wang_20240610.m4a
+    归档路径: archive/2024/王村/未分类活动/audio/2024_王村[私密]_095024296.m4a
 
 
 【2025 - 未知村落】
 --------------------------------------------------
-  □ 2025_傩舞_081334268.png
+  □ 2025_傩舞_095024296.png
+    文件ID: cfb116f6bb68
+    MD5: c2617a36a00db8e2321ae18fd1933ac7
     类型: image | 傩舞
-    归档路径: archive/2025/未知村落/傩舞/image/2025_傩舞_081334268.png
+    原文件: photo_2025_06_15_nuo.png
+    归档路径: archive/2025/未知村落/傩舞/image/2025_傩舞_095024296.png
 
-  □ 2025_采茶戏_081334269.wav
+  □ 2025_采茶戏_095024296.wav
+    文件ID: 725979d8559e
+    MD5: 5c4693392d252b55df92bc14e9eebccb
     类型: audio | 采茶戏
-    归档路径: archive/2025/未知村落/采茶戏/audio/2025_采茶戏_081334269.wav
+    原文件: 20250615_tea_opera.wav
+    归档路径: archive/2025/未知村落/采茶戏/audio/2025_采茶戏_095024296.wav
 
 
 【2025 - 王村】
 --------------------------------------------------
-  □ 2025_王村_傩舞_081334268.png
+  □ 2025_王村_傩舞_095024296.png
+    文件ID: 4a412ca68235
+    MD5: f7ef2f14ba49767793847b21ca6edfa3
     类型: image | 傩舞
-    归档路径: archive/2025/王村/傩舞/image/2025_王村_傩舞_081334268.png
+    原文件: wangfu_nuo_2025.png
+    归档路径: archive/2025/王村/傩舞/image/2025_王村_傩舞_095024296.png
 
 
 【2026 - 张村】
 --------------------------------------------------
-  □ 2026_张村_竞渡_龙舟007_081334268.jpg
+  □ 2026_张村_竞渡_龙舟007_095024296.jpg
+    文件ID: c5faa5e58161
+    MD5: 5a55a6d06d4cc1a47b93398c142ef226
     类型: image | 竞渡 | 龙舟007
-    归档路径: archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_081334268.jpg
+    原文件: zhangcun_boat007_race.jpg
+    归档路径: archive/2026/张村/竞渡/龙舟007/image/2026_张村_竞渡_龙舟007_095024296.jpg
 
 
 【2026 - 未知村落】
 --------------------------------------------------
-  □ 2026_龙舟003_081334268.jpg
+  □ 2026_龙舟003_095024296.jpg
+    文件ID: 1338f5e0877b
+    MD5: b53e930032a19563cc93019695ffdccd
     类型: image | 龙舟003
-    归档路径: archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_081334268.jpg
+    原文件: nodate_boat003.jpg
+    归档路径: archive/2026/未知村落/未分类活动/龙舟003/image/2026_龙舟003_095024296.jpg
 
-  □ 2026_081334268.mov
+  □ 2026_095024296.mov
+    文件ID: 6247f44b4966
+    MD5: 7554638a264a928d1bc25159c7dc988c
     类型: video | 未分类
-    归档路径: archive/2026/未知村落/未分类活动/video/2026_081334268.mov
+    原文件: MOV_0032.mov
+    归档路径: archive/2026/未知村落/未分类活动/video/2026_095024296.mov
 
-  □ 2026_龙舟饭_081334268.txt
+  □ 2026_龙舟饭_095024296.txt
+    文件ID: 80c758fa1887
+    MD5: beea38ec0f8cb311583dc2f4a4b21d05
     类型: text | 龙舟饭
-    归档路径: archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_081334268.txt
+    原文件: longzhou_food_menu.txt
+    归档路径: archive/2026/未知村落/龙舟饭/text/2026_龙舟饭_095024296.txt
 
-  □ 2026_081334268.mp4
+  □ 2026_095024296.mp4
+    文件ID: 7cdb7ea368e1
+    MD5: 84a94f41482a2432eddb0c73b6745797
     类型: video | 未分类
-    归档路径: archive/2026/未知村落/未分类活动/video/2026_081334268.mp4
+    原文件: random_abc123xyz.mp4
+    归档路径: archive/2026/未知村落/未分类活动/video/2026_095024296.mp4
 
-  □ 2026_081334268.jpg
+  □ 2026_095024296.jpg
+    文件ID: 640fb37a0838
+    MD5: e8d65b8246d33b6ee4d9e4889ad9069b
     类型: image | 未分类
-    归档路径: archive/2026/未知村落/未分类活动/image/2026_081334268.jpg
+    原文件: DSC00123.JPG
+    归档路径: archive/2026/未知村落/未分类活动/image/2026_095024296.jpg
 
-  □ 2026_周爷爷[私密]_081334268.txt [私密]
+  □ 2026_周爷爷[私密]_095024296.txt [私密]
+    文件ID: 25ad16f0ac9a
+    MD5: 6fff4187d39b8cc7294d363a87b9072b
     类型: text | 周爷爷
-    归档路径: archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_081334268.txt
+    原文件: interview_zhou_phone138.txt
+    归档路径: archive/2026/未知村落/未分类活动/周爷爷/text/2026_周爷爷[私密]_095024296.txt
 
-  □ 2026_081334269.jpg
+  □ 2026_095024296_1.jpg
+    文件ID: 878d0f402556
+    MD5: 1da1ae51a74ce461ec8ad49f665b344f
     类型: image | 未分类
-    归档路径: archive/2026/未知村落/未分类活动/image/2026_081334269.jpg
+    原文件: DSC00124.JPG
+    归档路径: archive/2026/未知村落/未分类活动/image/2026_095024296_1.jpg
 
 
 【2026 - 陈村】
 --------------------------------------------------
-  □ 2026_陈村_陈大爷[私密]_081334268.txt [私密]
+  □ 2026_陈村_陈大爷[私密]_095024296.txt [私密]
+    文件ID: 7c82a070cdbf
+    MD5: f8551926a35efc9fb6e74ef9b087b914
     类型: text | 陈大爷
-    归档路径: archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_081334268.txt
+    原文件: interview_chen_contact.txt
+    归档路径: archive/2026/陈村/未分类活动/陈大爷/text/2026_陈村_陈大爷[私密]_095024296.txt
 
 
 ======================================================================
