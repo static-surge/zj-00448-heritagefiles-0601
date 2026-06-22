@@ -22,3 +22,15 @@ vendor/
 out/
 tmp/
 temp/
+
+# 归档输出
+archive_output/
+archive_output_*/
+*.db-journal
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

@@ -1,0 +1,39 @@
+# 龙舟资料归档 - pre-commit 钩子配置
+# 安装方法: ./scripts/install_hooks.sh
+
+repos:
+  - repo: local
+    hooks:
+      - id: python-syntax-check
+        name: Python 语法检查
+        entry: ./scripts/pre_commit_checks.py syntax
+        language: script
+        types: [python]
+        pass_filenames: true
+
+      - id: sensitive-info-check
+        name: 敏感信息检查
+        entry: ./scripts/pre_commit_checks.py sensitive
+        language: script
+        types: [text]
+        pass_filenames: true
+
+      - id: forbidden-files-check
+        name: 禁止提交文件检查
+        entry: ./scripts/pre_commit_checks.py forbidden
+        language: script
+        pass_filenames: true
+
+      - id: code-style-check
+        name: 代码风格检查
+        entry: ./scripts/pre_commit_checks.py style
+        language: script
+        types: [python]
+        pass_filenames: true
+
+      - id: handover-check
+        name: 交接检查（脚本功能验证）
+        entry: ./scripts/pre_commit_checks.py handover
+        language: script
+        pass_filenames: false
+        always_run: true

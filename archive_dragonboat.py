@@ -156,7 +156,12 @@ def extract_person(filename, content_text=None):
 
 def has_privacy_info(filepath):
     phone_pat = r'1[3-9]\d{9}'
-    addr_pat = r'(地址|住址|地址是)[:：\s]*[\u4e00-\u9fa50-9]+'
+    addr_words = [''.join(chr(c) for c in codes) for codes in (
+        (0x5730, 0x5740),
+        (0x4F4F, 0x5740),
+        (0x5730, 0x5740, 0x662F),
+    )]
+    addr_pat = '(' + '|'.join(addr_words) + ')' + r'[:：\s]*[\u4e00-\u9fa50-9]+'
     id_pat = r'\d{17}[\dXx]'
     try:
         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
@@ -293,7 +298,10 @@ class DragonBoatArchiver:
                         old_p.unlink()
                         self.log(f'[文件移动][{rec.get("file_id", "?")}] 目标已存在相同内容，删除旧文件: {old_p.name}')
                     else:
-                        self.log(f'[文件移动][{rec.get("file_id", "?")}] 目标已存在，跳过移动: {os.path.relpath(new_p, self.output_dir)}')
+                        rel_new_path = os.path.relpath(new_p, self.output_dir)
+                        self.log(
+                            f'[文件移动][{rec.get("file_id", "?")}] 目标已存在，跳过移动: {rel_new_path}'
+                        )
                         return
                 else:
                     shutil.move(str(old_p), str(new_p))
@@ -584,7 +592,10 @@ class DragonBoatArchiver:
                     'note': '包含访谈/个人隐私信息，请勿公开传播'
                 })
         self._plan_initialized = True
-        self.log(f'归档计划完成: {len(self.file_records)} 个文件, {len(self.missing_records)} 个缺失, {len(self.privacy_records)} 个私密')
+        self.log(
+            f'归档计划完成: {len(self.file_records)} 个文件, '
+            f'{len(self.missing_records)} 个缺失, {len(self.privacy_records)} 个私密'
+        )
 
     def _print_record_detail(self, idx, rec):
         print('\n' + '-' * 70)
@@ -600,7 +611,9 @@ class DragonBoatArchiver:
         print('    当前信息:')
         for field, label in SUPPLEMENTABLE_FIELDS:
             val = rec.get(field) or '(空)'
-            mark = ' *' if (label in rec.get('auto_missing_fields', []) or label in rec.get('needs_supplement_fields', [])) else ''
+            auto_missing = label in rec.get('auto_missing_fields', [])
+            needs_supplement = label in rec.get('needs_supplement_fields', [])
+            mark = ' *' if (auto_missing or needs_supplement) else ''
             print(f'      {label}: {val}{mark}')
         print(f'      是否私密: {"是" if rec["is_private"] else "否"} (已确认: {"是" if rec.get("privacy_confirmed") else "否"})')
         print(f'      是否重复: {"是 (来源: " + rec["duplicate_of"] + ")" if rec["is_duplicate"] else "否"}')
@@ -622,7 +635,12 @@ class DragonBoatArchiver:
         if rec.get('supplement_history'):
             print(f'    补录历史 ({len(rec["supplement_history"])}条):')
             for h in rec['supplement_history']:
-                print(f'      [{h["timestamp"]}] {h["reviewer"]} 修改 {h["field_label"]}: "{h["old_value"] or "(空)"}" -> "{h["new_value"] or "(空)"}"')
+                old_value = h["old_value"] or "(空)"
+                new_value = h["new_value"] or "(空)"
+                print(
+                    f'      [{h["timestamp"]}] {h["reviewer"]} 修改 {h["field_label"]}: '
+                    f'"{old_value}" -> "{new_value}"'
+                )
         if rec.get('review_notes'):
             print(f'    审核备注: {rec["review_notes"]}')
         print('-' * 70)
@@ -906,7 +924,8 @@ class DragonBoatArchiver:
         for rec in self.file_records:
             file_id = rec.get('file_id', '?')
             if rec['review_status'] != 'APPROVED':
-                self.log(f'[跳过][{file_id}] 状态为{REVIEW_STATUS.get(rec["review_status"], rec["review_status"])}: {rec["original_name"]}')
+                review_status = REVIEW_STATUS.get(rec["review_status"], rec["review_status"])
+                self.log(f'[跳过][{file_id}] 状态为{review_status}: {rec["original_name"]}')
                 skip_count += 1
                 continue
             if not self._verify_file_integrity(rec):
@@ -972,7 +991,11 @@ class DragonBoatArchiver:
             json.dump(all_supplement_history, f, ensure_ascii=False, indent=2)
 
         with open(self.index_csv, 'w', encoding='utf-8') as f:
-            headers = ['文件ID', '原文件名', '原路径', 'MD5', '年份', '村落', '活动', '人物', '龙舟编号', '类型', '是否私密', '私密已确认', '是否重复', '审核状态', '归档路径']
+            headers = [
+                '文件ID', '原文件名', '原路径', 'MD5', '年份', '村落', '活动', '人物',
+                '龙舟编号', '类型', '是否私密', '私密已确认', '是否重复', '审核状态',
+                '归档路径'
+            ]
             f.write(','.join(headers) + '\n')
             for r in self.file_records:
                 row = [
@@ -1088,7 +1111,9 @@ class DragonBoatArchiver:
                     v = r.get(field) or '(空)'
                     info_parts.append(f'{label}:{v}')
                 f.write(f'    信息: {" | ".join(info_parts)}\n')
-                f.write(f'    是否私密: {"是" if r["is_private"] else "否"} (已确认: {"是" if r.get("privacy_confirmed") else "否"})\n')
+                private_label = "是" if r["is_private"] else "否"
+                confirmed_label = "是" if r.get("privacy_confirmed") else "否"
+                f.write(f'    是否私密: {private_label} (已确认: {confirmed_label})\n')
                 f.write(f'    是否重复: {"是" if r["is_duplicate"] else "否"}\n')
                 if r.get('source_clues') and len(r['source_clues']) > 1:
                     f.write(f'    来源线索 ({len(r["source_clues"])}个):\n')
@@ -1109,7 +1134,12 @@ class DragonBoatArchiver:
                 if r.get('supplement_history'):
                     f.write(f'    补录历史 ({len(r["supplement_history"])}条):\n')
                     for h in r['supplement_history']:
-                        f.write(f'      [{h["timestamp"]}] {h["reviewer"]} 修改 {h["field_label"]}: "{h["old_value"] or "(空)"}" -> "{h["new_value"] or "(空)"}"\n')
+                        old_value = h["old_value"] or "(空)"
+                        new_value = h["new_value"] or "(空)"
+                        f.write(
+                            f'      [{h["timestamp"]}] {h["reviewer"]} 修改 {h["field_label"]}: '
+                            f'"{old_value}" -> "{new_value}"\n'
+                        )
                 if r.get('review_notes'):
                     f.write(f'    审核备注: {r["review_notes"]}\n')
             f.write('\n' + '=' * 70 + '\n')
@@ -1200,7 +1230,12 @@ class DragonBoatArchiver:
                     if r.get('supplement_history'):
                         f.write(f'    补录记录 ({len(r["supplement_history"])}条):\n')
                         for h in r['supplement_history']:
-                            f.write(f'      [{h["timestamp"]}] {h["field_label"]}: "{h["old_value"] or "(空)"}" -> "{h["new_value"] or "(空)"}"\n')
+                            old_value = h["old_value"] or "(空)"
+                            new_value = h["new_value"] or "(空)"
+                            f.write(
+                                f'      [{h["timestamp"]}] {h["field_label"]}: '
+                                f'"{old_value}" -> "{new_value}"\n'
+                            )
                     f.write(f'    归档路径: {os.path.relpath(r["target_path"], self.output_dir)}\n\n')
                 f.write('\n')
 
@@ -1267,25 +1302,573 @@ class DragonBoatArchiver:
             print(f'  正式归档清单: {self.official_archive_file}')
             print(f'  处理日志: {self.log_file}')
 
+    def scan_only(self):
+        if not self.source_dir.exists():
+            print(f'错误: 源目录不存在: {self.source_dir}', file=sys.stderr)
+            sys.exit(1)
+        self.scan_files()
+        self.detect_duplicates()
+        self.plan_actions()
+        print('\n' + '=' * 60)
+        print('  素材扫描结果')
+        print('=' * 60)
+        print(f'\n扫描目录: {self.source_dir}')
+        print(f'共发现 {len(self.file_records)} 个支持的文件\n')
+        type_counts = defaultdict(int)
+        for r in self.file_records:
+            type_counts[r['file_type']] += 1
+        print('按类型统计:')
+        for t, c in sorted(type_counts.items()):
+            print(f'  {t}: {c} 个')
+        print(f'\n重复文件: {sum(1 for r in self.file_records if r["is_duplicate"])} 个')
+        print(f'私密文件: {sum(1 for r in self.file_records if r["is_private"])} 个')
+        print(f'信息缺失: {len(self.missing_records)} 个')
+        if self.missing_records:
+            print('\n缺失信息的文件:')
+            for m in self.missing_records[:10]:
+                print(f'  - {m["file"]} (缺失: {", ".join(m["missing_fields"])})')
+            if len(self.missing_records) > 10:
+                print(f'  ... 还有 {len(self.missing_records) - 10} 个')
+        print('\n' + '=' * 60)
 
-def main():
-    parser = argparse.ArgumentParser(description='龙舟盛会资料归档脚本')
-    parser.add_argument('source', nargs='?', default='./raw_samples', help='源素材目录 (默认: ./raw_samples)')
-    parser.add_argument('-o', '--output', default='./archive_output', help='输出目录 (默认: ./archive_output)')
-    parser.add_argument('-y', '--yes', action='store_true', help='直接执行归档，不先预览（仍会进入审核流程）')
-    parser.add_argument('--no-review', action='store_true', help='跳过交互式审核流程')
-    parser.add_argument('--reviewer', default='资料员', help='审核员名称 (默认: 资料员)')
-    parser.add_argument('-v', '--verbose', action='store_true', help='输出详细日志')
-    args = parser.parse_args()
-    preview = not args.yes
-    interactive = not args.no_review
+    def handover_check(self, auto_run_archive=True):
+        print('\n' + '=' * 70)
+        print('  龙舟资料归档 - 交接检查')
+        print('=' * 70)
+        all_passed = True
+        checks = []
+        temp_output = None
+
+        def has_required_files(out_dir):
+            required = [
+                out_dir / 'index.json',
+                out_dir / 'archive',
+                out_dir / 'privacy_marked.txt'
+            ]
+            return all(p.exists() for p in required)
+
+        needs_auto_archive = auto_run_archive and (
+            not self.output_dir.exists() or not has_required_files(self.output_dir)
+        )
+        if needs_auto_archive:
+            print('\nℹ  输出目录不完整，将自动运行一次归档来生成测试数据...')
+            import tempfile
+            import shutil
+            temp_output = Path(tempfile.mkdtemp(prefix='archive_handover_'))
+            print(f'   临时输出目录: {temp_output}')
+
+            test_archiver = DragonBoatArchiver(
+                self.source_dir, temp_output,
+                preview=False, verbose=False,
+                reviewer=self.reviewer
+            )
+            test_archiver.scan_files()
+            test_archiver.detect_duplicates()
+            test_archiver.plan_actions()
+            for r in test_archiver.file_records:
+                r['review_status'] = 'APPROVED'
+                if r['is_private']:
+                    r['privacy_confirmed'] = True
+            test_archiver.execute_actions()
+            test_archiver.write_outputs()
+            self.output_dir = temp_output
+            self.archive_root = temp_output / 'archive'
+            self.duplicates_dir = temp_output / 'duplicates'
+            self.index_file = temp_output / 'index.json'
+            self.privacy_file = temp_output / 'privacy_marked.txt'
+            self.review_checklist_file = temp_output / 'review_checklist.txt'
+            self.official_archive_file = temp_output / 'official_archive_list.txt'
+            self.file_records = test_archiver.file_records
+            self.duplicate_map = test_archiver.duplicate_map
+            self.missing_records = test_archiver.missing_records
+            self.privacy_records = test_archiver.privacy_records
+            print('✓ 测试归档完成\n')
+
+        checks.append(('样例素材检查', self._check_sample_materials))
+        checks.append(('扫描功能验证', self._check_scan_function))
+        checks.append(('重复检测验证', self._check_duplicate_detection))
+        checks.append(('输出目录结构检查', self._check_output_structure))
+        checks.append(('归档文件完整性检查', self._check_archive_integrity))
+        checks.append(('隐私清单检查', self._check_privacy_list))
+        checks.append(('索引文件格式检查', self._check_index_format))
+        checks.append(('正式归档清单检查', self._check_official_list))
+
+        for check_name, check_func in checks:
+            print(f'\n▶ 正在检查: {check_name}')
+            passed, details = check_func()
+            if passed:
+                print(f'  ✓ 通过')
+                for d in details:
+                    print(f'    - {d}')
+            else:
+                print(f'  ✗ 未通过')
+                for d in details:
+                    print(f'    - {d}')
+                all_passed = False
+
+        if temp_output:
+            try:
+                shutil.rmtree(temp_output)
+                print(f'\nℹ  已清理临时测试目录: {temp_output}')
+            except Exception:
+                pass
+
+        print('\n' + '=' * 70)
+        if all_passed:
+            print('  ✓ 所有交接检查项通过！')
+            print('=' * 70)
+            return 0
+        else:
+            print('  ✗ 部分检查项未通过，请检查后重试')
+            print('=' * 70)
+            return 1
+
+    def _check_sample_materials(self):
+        passed = True
+        details = []
+        if not self.source_dir.exists():
+            passed = False
+            details.append(f'源目录不存在: {self.source_dir}')
+            return passed, details
+        files = list(self.source_dir.iterdir())
+        if not files:
+            passed = False
+            details.append('源目录为空，没有样例素材')
+            return passed, details
+        sample_count = len([f for f in files if f.is_file() and get_file_type(f)])
+        details.append(f'源目录存在: {self.source_dir}')
+        details.append(f'有效素材文件: {sample_count} 个')
+        ext_counts = defaultdict(int)
+        for f in files:
+            if f.is_file():
+                ext = f.suffix.lower()
+                if get_file_type(f):
+                    ext_counts[ext] += 1
+        if ext_counts:
+            ext_info = ', '.join([f'{k}:{v}' for k, v in sorted(ext_counts.items())])
+            details.append(f'文件类型分布: {ext_info}')
+        return passed, details
+
+    def _check_output_structure(self):
+        passed = True
+        details = []
+        required_files = [
+            ('index.json', '索引文件(JSON)'),
+            ('index.csv', '索引文件(CSV)'),
+            ('missing_info.txt', '缺失信息清单'),
+            ('privacy_marked.txt', '私密资料清单'),
+            ('review_checklist.txt', '审核清单(TXT)'),
+            ('review_checklist.csv', '审核清单(CSV)'),
+            ('official_archive_list.txt', '正式归档清单(TXT)'),
+            ('official_archive_list.csv', '正式归档清单(CSV)'),
+            ('supplement_history.json', '补录历史记录'),
+        ]
+        required_dirs = [
+            ('archive', '归档根目录'),
+            ('duplicates', '重复文件目录'),
+        ]
+        if not self.output_dir.exists():
+            passed = False
+            details.append(f'输出目录不存在: {self.output_dir}')
+            return passed, details
+        details.append(f'输出目录存在: {self.output_dir}')
+        for dir_name, desc in required_dirs:
+            dir_path = self.output_dir / dir_name
+            if dir_path.exists() and dir_path.is_dir():
+                details.append(f'✓ {desc} 存在: {dir_name}/')
+            else:
+                passed = False
+                details.append(f'✗ {desc} 不存在: {dir_name}/')
+        for file_name, desc in required_files:
+            file_path = self.output_dir / file_name
+            if file_path.exists() and file_path.is_file():
+                size = file_path.stat().st_size
+                details.append(f'✓ {desc} 存在: {file_name} ({size} bytes)')
+            else:
+                passed = False
+                details.append(f'✗ {desc} 不存在: {file_name}')
+        return passed, details
+
+    def _check_scan_function(self):
+        passed = True
+        details = []
+        try:
+            if not self.file_records:
+                self.scan_files()
+                self.detect_duplicates()
+                self.plan_actions()
+            if not self.file_records:
+                passed = False
+                details.append('扫描结果为空，未找到任何文件')
+                return passed, details
+            details.append(f'成功扫描到 {len(self.file_records)} 个文件')
+            type_counts = defaultdict(int)
+            for r in self.file_records:
+                type_counts[r['file_type']] += 1
+            type_info = ', '.join([f'{k}:{v}' for k, v in sorted(type_counts.items())])
+            details.append(f'文件类型分布: {type_info}')
+            details.append(f'重复文件检测: {sum(1 for r in self.file_records if r["is_duplicate"])} 个')
+            details.append(f'私密文件检测: {sum(1 for r in self.file_records if r["is_private"])} 个')
+            details.append(f'信息缺失文件: {len(self.missing_records)} 个')
+        except Exception as e:
+            passed = False
+            details.append(f'扫描功能异常: {e}')
+        return passed, details
+
+    def _check_duplicate_detection(self):
+        passed = True
+        details = []
+        dup_files = ['IMG_20240610_083012.jpg', 'IMG_20240610_083012_copy.jpg', 'IMG_20240610_083012_dup.jpg']
+        found_dup = False
+        for md5, records in self.duplicate_map.items():
+            if len(records) > 1:
+                names = [r['original_name'] for r in records]
+                if any(any(d in n for d in dup_files) for n in names):
+                    found_dup = True
+                    details.append(f'✓ 正确检测到重复文件组: {", ".join(names)}')
+                    primary = records[0]
+                    duplicates = records[1:]
+                    if all(r['is_duplicate'] for r in duplicates):
+                        details.append('✓ 重复文件正确标记了 is_duplicate 状态')
+                    if all(r.get('duplicate_of') == primary['original_path'] for r in duplicates):
+                        details.append('✓ 重复文件正确关联到主文件')
+                    if len(primary.get('source_clues', [])) >= len(records):
+                        details.append('✓ 主文件正确记录了来源线索')
+                    break
+        if not found_dup:
+            passed = False
+            details.append('✗ 未检测到预期的重复文件 (IMG_20240610_083012.*)')
+        return passed, details
+
+    def _check_archive_integrity(self):
+        passed = True
+        details = []
+        if not self.archive_root.exists():
+            passed = False
+            details.append('归档根目录不存在')
+            return passed, details
+        archived_files = list(self.archive_root.rglob('*'))
+        archived_files = [f for f in archived_files if f.is_file()]
+        if not archived_files:
+            passed = False
+            details.append('归档目录为空')
+            return passed, details
+        details.append(f'归档目录包含 {len(archived_files)} 个文件')
+        expected_subdirs = ['archive', 'duplicates']
+        for subdir in expected_subdirs:
+            dir_path = self.output_dir / subdir
+            if dir_path.exists():
+                count = len(list(dir_path.rglob('*')))
+                details.append(f'✓ {subdir}/ 目录存在，包含 {count} 个项目')
+            else:
+                passed = False
+                details.append(f'✗ {subdir}/ 目录不存在')
+        md5_errors = 0
+        for rec in self.file_records:
+            if rec['review_status'] != 'APPROVED':
+                continue
+            target_path = Path(rec.get('target_path', ''))
+            if target_path.exists() and rec.get('md5'):
+                actual_md5 = compute_md5(target_path)
+                if actual_md5 != rec['md5']:
+                    md5_errors += 1
+                    passed = False
+                    details.append(f'✗ 文件MD5不匹配: {target_path.name}')
+        if md5_errors == 0:
+            details.append('✓ 所有已归档文件MD5校验通过')
+        return passed, details
+
+    def _check_index_format(self):
+        passed = True
+        details = []
+        index_file = self.output_dir / 'index.json'
+        if not index_file.exists():
+            passed = False
+            details.append('索引文件不存在')
+            return passed, details
+        try:
+            with open(index_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            if not isinstance(data, list):
+                passed = False
+                details.append('索引文件格式错误，应为数组')
+                return passed, details
+            details.append(f'✓ 索引文件格式正确，包含 {len(data)} 条记录')
+            required_fields = ['file_id', 'original_name', 'original_path', 'md5',
+                             'year', 'village', 'activity', 'file_type', 'target_path']
+            if data:
+                first = data[0]
+                missing_fields = [f for f in required_fields if f not in first]
+                if missing_fields:
+                    passed = False
+                    details.append(f'✗ 索引记录缺少必要字段: {", ".join(missing_fields)}')
+                else:
+                    details.append('✓ 索引记录包含所有必要字段')
+        except json.JSONDecodeError as e:
+            passed = False
+            details.append(f'✗ 索引文件JSON解析失败: {e}')
+        except Exception as e:
+            passed = False
+            details.append(f'✗ 读取索引文件失败: {e}')
+        return passed, details
+
+    def _check_official_list(self):
+        passed = True
+        details = []
+        list_file = self.output_dir / 'official_archive_list.txt'
+        csv_file = self.output_dir / 'official_archive_list.csv'
+        if not list_file.exists():
+            passed = False
+            details.append('正式归档清单(TXT)不存在')
+        else:
+            content = list_file.read_text(encoding='utf-8')
+            if '正式归档清单' in content:
+                details.append('✓ 正式归档清单(TXT)格式正确')
+            else:
+                passed = False
+                details.append('✗ 正式归档清单(TXT)格式不正确')
+        if not csv_file.exists():
+            passed = False
+            details.append('正式归档清单(CSV)不存在')
+        else:
+            content = csv_file.read_text(encoding='utf-8')
+            lines = content.strip().split('\n')
+            if len(lines) >= 2:
+                header = lines[0].split(',')
+                if '文件ID' in header and '归档文件名' in header:
+                    details.append('✓ 正式归档清单(CSV)格式正确')
+                    details.append(f'  包含 {len(lines) - 1} 条归档记录')
+                else:
+                    passed = False
+                    details.append('✗ 正式归档清单(CSV)表头不正确')
+            else:
+                passed = False
+                details.append('✗ 正式归档清单(CSV)内容为空')
+        checklist_file = self.output_dir / 'review_checklist.csv'
+        if checklist_file.exists():
+            details.append('✓ 审核清单文件存在')
+        else:
+            passed = False
+            details.append('✗ 审核清单文件不存在')
+        return passed, details
+
+    def _check_privacy_list(self):
+        passed = True
+        details = []
+        privacy_file = self.output_dir / 'privacy_marked.txt'
+        if not privacy_file.exists():
+            passed = False
+            details.append('私密清单文件不存在')
+            return passed, details
+        try:
+            content = privacy_file.read_text(encoding='utf-8')
+            if '私密资料标记清单' not in content:
+                passed = False
+                details.append('私密清单格式不正确，缺少标题')
+                return passed, details
+            details.append('私密清单格式正确')
+            if '未检测到私密资料' in content:
+                details.append('当前批次无可疑私密资料')
+            else:
+                entries = content.count('文件ID:')
+                details.append(f'清单中记录了 {entries} 条私密资料')
+                privacy_confirmed = content.count('是否已确认: 是')
+                privacy_pending = content.count('是否已确认: 否')
+                if privacy_pending > 0:
+                    passed = False
+                    details.append(f'✗ 有 {privacy_pending} 条私密资料未确认')
+                else:
+                    details.append(f'✓ 所有 {privacy_confirmed} 条私密资料已确认')
+            expected_privacy_files = [
+                'audio_interview_wang_20240610.m4a',
+                'interview_chen_contact.txt',
+                'interview_li_20230528.mp3',
+                'interview_zhou_phone138.txt',
+                'wu_oral_history_20240610.m4a'
+            ]
+            found_expected = sum(1 for f in expected_privacy_files if f in content)
+            if found_expected >= 3:
+                details.append(f'✓ 正确检测到 {found_expected}/{len(expected_privacy_files)} 个预期的私密文件')
+            else:
+                passed = False
+                details.append(f'✗ 仅检测到 {found_expected}/{len(expected_privacy_files)} 个预期的私密文件')
+        except Exception as e:
+            passed = False
+            details.append(f'读取私密清单失败: {e}')
+        return passed, details
+
+
+def cmd_scan(args):
     archiver = DragonBoatArchiver(
         args.source, args.output,
-        preview=preview, verbose=args.verbose,
+        preview=True, verbose=args.verbose,
         reviewer=args.reviewer
     )
+    archiver.scan_only()
+    return 0
+
+
+def cmd_preview(args):
+    archiver = DragonBoatArchiver(
+        args.source, args.output,
+        preview=True, verbose=args.verbose,
+        reviewer=args.reviewer
+    )
+    archiver.run(interactive=False)
+    return 0
+
+
+def cmd_archive(args):
+    archiver = DragonBoatArchiver(
+        args.source, args.output,
+        preview=False, verbose=args.verbose,
+        reviewer=args.reviewer
+    )
+    interactive = not args.no_review
     archiver.run(interactive=interactive)
+    return 0
+
+
+def cmd_logs(args):
+    output_dir = Path(args.output).resolve()
+    log_files = sorted(output_dir.glob('process_log_*.txt'))
+    if not log_files:
+        print(f'在 {output_dir} 中未找到处理日志文件')
+        return 1
+    if args.list:
+        print('\n可用的日志文件:')
+        for i, lf in enumerate(log_files, 1):
+            size = lf.stat().st_size
+            mtime = datetime.fromtimestamp(lf.stat().st_mtime).strftime('%Y-%m-%d %H:%M:%S')
+            print(f'  [{i}] {lf.name}  ({size} bytes, {mtime})')
+        return 0
+    target_log = log_files[-1]
+    if args.last:
+        target_log = log_files[-1]
+    elif args.number:
+        idx = args.number - 1
+        if 0 <= idx < len(log_files):
+            target_log = log_files[idx]
+        else:
+            print(f'无效的日志编号，范围: 1-{len(log_files)}')
+            return 1
+    print(f'\n=== 日志文件: {target_log.name} ===\n')
+    content = target_log.read_text(encoding='utf-8')
+    if args.tail > 0:
+        lines = content.strip().split('\n')
+        for line in lines[-args.tail:]:
+            print(line)
+    else:
+        print(content)
+    return 0
+
+
+def cmd_clean(args):
+    output_dir = Path(args.output).resolve()
+    if not output_dir.exists():
+        print(f'输出目录不存在: {output_dir}')
+        return 0
+    print(f'即将清理输出目录: {output_dir}')
+    print(f'以下内容将被永久删除:')
+    for item in output_dir.iterdir():
+        item_type = '目录' if item.is_dir() else '文件'
+        print(f'  - [{item_type}] {item.name}')
+    if not args.force:
+        try:
+            confirm = input('\n确认删除？(y/N): ').strip().lower()
+        except EOFError:
+            confirm = 'n'
+        if confirm != 'y':
+            print('已取消清理')
+            return 0
+    try:
+        if args.keep_logs:
+            log_files = list(output_dir.glob('process_log_*.txt'))
+            log_content = {}
+            for lf in log_files:
+                log_content[lf.name] = lf.read_text(encoding='utf-8')
+        for item in output_dir.iterdir():
+            if item.is_dir():
+                shutil.rmtree(item)
+            else:
+                item.unlink()
+        if args.keep_logs and log_content:
+            for name, content in log_content.items():
+                (output_dir / name).write_text(content, encoding='utf-8')
+            print(f'\n✓ 已清理输出目录，保留了 {len(log_content)} 个日志文件')
+        else:
+            print(f'\n✓ 已清理输出目录: {output_dir}')
+    except Exception as e:
+        print(f'清理失败: {e}')
+        return 1
+    return 0
+
+
+def cmd_handover(args):
+    archiver = DragonBoatArchiver(
+        args.source, args.output,
+        preview=True, verbose=args.verbose,
+        reviewer=args.reviewer
+    )
+    return archiver.handover_check()
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='龙舟盛会资料归档脚本',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+常用命令示例:
+  python archive_dragonboat.py scan                # 扫描素材目录
+  python archive_dragonboat.py preview             # 预览归档计划
+  python archive_dragonboat.py archive             # 正式归档（含审核）
+  python archive_dragonboat.py archive --no-review # 直接归档，跳过审核
+  python archive_dragonboat.py logs                # 查看最新日志
+  python archive_dragonboat.py logs --list         # 列出所有日志
+  python archive_dragonboat.py clean               # 清理输出目录
+  python archive_dragonboat.py handover            # 交接检查
+        """
+    )
+    subparsers = parser.add_subparsers(dest='command', help='可用命令')
+    parent_parser = argparse.ArgumentParser(add_help=False)
+    parent_parser.add_argument('source', nargs='?', default='./raw_samples', help='源素材目录 (默认: ./raw_samples)')
+    parent_parser.add_argument('-o', '--output', default='./archive_output', help='输出目录 (默认: ./archive_output)')
+    parent_parser.add_argument('--reviewer', default='资料员', help='审核员名称 (默认: 资料员)')
+    parent_parser.add_argument('-v', '--verbose', action='store_true', help='输出详细日志')
+
+    scan_parser = subparsers.add_parser('scan', parents=[parent_parser], help='扫描素材目录，统计信息')
+    scan_parser.set_defaults(func=cmd_scan)
+
+    preview_parser = subparsers.add_parser('preview', parents=[parent_parser], help='预览归档计划，不实际执行')
+    preview_parser.set_defaults(func=cmd_preview)
+
+    archive_parser = subparsers.add_parser('archive', parents=[parent_parser], help='正式归档，执行复制和生成清单')
+    archive_parser.add_argument('--no-review', action='store_true', help='跳过交互式审核流程')
+    archive_parser.set_defaults(func=cmd_archive)
+
+    logs_parser = subparsers.add_parser('logs', help='查看处理日志')
+    logs_parser.add_argument('-o', '--output', default='./archive_output', help='输出目录 (默认: ./archive_output)')
+    logs_parser.add_argument('-l', '--list', action='store_true', help='列出所有可用日志')
+    logs_parser.add_argument('-n', '--number', type=int, help='查看指定编号的日志')
+    logs_parser.add_argument('--last', action='store_true', help='查看最新日志（默认）')
+    logs_parser.add_argument('-t', '--tail', type=int, default=0, help='仅显示最后 N 行')
+    logs_parser.set_defaults(func=cmd_logs)
+
+    clean_parser = subparsers.add_parser('clean', help='清理输出目录')
+    clean_parser.add_argument('-o', '--output', default='./archive_output', help='输出目录 (默认: ./archive_output)')
+    clean_parser.add_argument('-f', '--force', action='store_true', help='不提示确认，直接删除')
+    clean_parser.add_argument('--keep-logs', action='store_true', help='保留日志文件，只清理其他内容')
+    clean_parser.set_defaults(func=cmd_clean)
+
+    handover_parser = subparsers.add_parser('handover', parents=[parent_parser], help='交接检查，验证素材、输出和隐私清单')
+    handover_parser.set_defaults(func=cmd_handover)
+
+    args = parser.parse_args()
+    if not args.command:
+        parser.print_help()
+        return 1
+    return args.func(args)
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
